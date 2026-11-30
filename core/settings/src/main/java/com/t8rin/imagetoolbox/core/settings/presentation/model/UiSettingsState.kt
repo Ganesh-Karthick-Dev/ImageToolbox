@@ -610,6 +610,8 @@ private fun NightMode.isNightMode(): Boolean = when (this) {
 }
 
 val defaultColorTuple = ColorTuple(
-    if (BuildConfig.DEBUG) Color(0xFF3ADBD6)
-    else Color(0xFF8FDB3A)
+    primary = if (BuildConfig.DEBUG) Color(0xFF8B5CF6) else Color(0xFF7C3AED),
+    secondary = Color(0xFFA855F7),
+    tertiary = Color(0xFFD946EF),
+    surface = Color(0xFF13111C)
 )

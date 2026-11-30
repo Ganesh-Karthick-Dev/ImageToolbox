@@ -25,14 +25,21 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.t8rin.imagetoolbox.core.domain.image.model.ImageFormat
@@ -69,6 +77,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.dialogs.ExitWithoutSavingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.LoadingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeImagePickingDialog
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.OneTimeSaveLocationSelectionDialog
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedHorizontalScroll
 import com.t8rin.imagetoolbox.core.ui.widget.image.AutoFilePicker
 import com.t8rin.imagetoolbox.core.ui.widget.image.ImageContainer
@@ -273,6 +283,17 @@ fun WeightResizeContent(
                 }
             }
             Spacer(Modifier.height(8.dp))
+            QuickTargetKbBar(
+                enabled = component.bitmap != null,
+                selectedKb = (component.maxBytes / 1024L).takeIf { component.handMode && it > 0L },
+                onSelectKb = { targetKb ->
+                    if (!component.handMode) {
+                        component.updateHandMode()
+                    }
+                    component.updateMaxBytes(targetKb.toString())
+                }
+            )
+            Spacer(Modifier.height(8.dp))
             PreferenceRowSwitch(
                 title = stringResource(R.string.save_if_smaller),
                 subtitle = stringResource(R.string.save_if_smaller_sub),
@@ -395,4 +416,57 @@ fun WeightResizeContent(
         onDismiss = { showExitDialog = false },
         visible = showExitDialog
     )
+}
+
+@Composable
+private fun QuickTargetKbBar(
+    enabled: Boolean,
+    selectedKb: Long?,
+    onSelectKb: (Int) -> Unit
+) {
+    val quickTargetsKb = remember { listOf(20, 50, 100, 200, 500, 1024) }
+    val listState = rememberLazyListState()
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .container(
+                shape = ShapeDefaults.extraLarge,
+                resultPadding = 8.dp
+            ),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.quick_target_kb),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.padding(horizontal = 4.dp)
+        )
+        LazyRow(
+            state = listState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .fadingEdges(listState),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = 4.dp),
+            flingBehavior = enhancedFlingBehavior()
+        ) {
+            items(
+                items = quickTargetsKb,
+                key = { it }
+            ) { kb ->
+                val label = if (kb >= 1024) "1 MB" else "$kb KB"
+                EnhancedChip(
+                    selected = selectedKb == kb.toLong(),
+                    onClick = if (enabled) {
+                        { onSelectKb(kb) }
+                    } else null,
+                    selectedColor = MaterialTheme.colorScheme.primary,
+                    shape = MaterialTheme.shapes.medium
+                ) {
+                    Text(label)
+                }
+            }
+        }
+    }
 }

@@ -59,20 +59,9 @@ private val bundledFonts: Map<DomainFontFamily, Int> by lazy {
         DomainFontFamily.DejaVu to R.font.dejavu_regular,
         DomainFontFamily.BadScript to R.font.bad_script_regular,
         DomainFontFamily.RuslanDisplay to R.font.ruslan_display_regular,
-        DomainFontFamily.Catterdale to R.font.cattedrale_regular,
-        DomainFontFamily.FRM32 to R.font.frm32_regular,
         DomainFontFamily.TokeelyBrookings to R.font.tokeely_brookings_regular,
         DomainFontFamily.Nunito to R.font.nunito_variable,
-        DomainFontFamily.Nothing to R.font.nothing_font_regular,
-        DomainFontFamily.WOPRTweaked to R.font.wopr_tweaked_regular,
-        DomainFontFamily.AlegreyaSans to R.font.alegreya_sans_regular,
-        DomainFontFamily.MinecraftGnu to R.font.minecraft_gnu_regular,
-        DomainFontFamily.GraniteFixed to R.font.granite_fixed_regular,
-        DomainFontFamily.NokiaPixel to R.font.nokia_pixel_regular,
-        DomainFontFamily.Ztivalia to R.font.ztivalia_regular,
         DomainFontFamily.Axotrel to R.font.axotrel_regular,
-        DomainFontFamily.LcdOctagon to R.font.lcd_octagon_regular,
-        DomainFontFamily.LcdMoving to R.font.lcd_moving_regular,
         DomainFontFamily.Unisource to R.font.unisource_regular
     )
 }

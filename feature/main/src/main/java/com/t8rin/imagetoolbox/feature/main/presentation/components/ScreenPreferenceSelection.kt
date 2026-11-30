@@ -253,6 +253,21 @@ internal fun RowScope.ScreenPreferenceSelection(
                             contentPadding = contentPadding,
                             flingBehavior = enhancedFlingBehavior(),
                             content = {
+                                if (!isSearching) {
+                                    item(
+                                        key = "pixeloraHeroDashboard",
+                                        span = StaggeredGridItemSpan.FullLine
+                                    ) {
+                                        PixeloraHeroDashboardCard(
+                                            canSearchScreens = canSearchScreens && !showScreenSearch,
+                                            onOpenSearch = {
+                                                onChangeShowScreenSearch(true)
+                                            },
+                                            onNavigate = onNavigateToScreenWithPopUpTo,
+                                            modifier = Modifier.animateItem()
+                                        )
+                                    }
+                                }
                                 if (lastUsedTools.isNotEmpty()) {
                                     item(
                                         key = "lastUsedTools",

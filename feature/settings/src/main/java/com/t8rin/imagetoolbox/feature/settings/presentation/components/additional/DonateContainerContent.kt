@@ -153,7 +153,7 @@ private data class DonationOption(
                             title = { stringResource(R.string.ton_space) },
                             subtitle = TON_SPACE_WALLET
                         )
-                    )
+                    ).filter { it.subtitle.isNotBlank() }
                 }
             }
     }

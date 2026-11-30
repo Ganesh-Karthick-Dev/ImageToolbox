@@ -24,15 +24,24 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import com.t8rin.imagetoolbox.core.resources.Icons
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,10 +61,13 @@ import com.t8rin.imagetoolbox.core.resources.icons.Calculate
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ImageUtils.restrict
 import com.t8rin.imagetoolbox.core.ui.widget.dialogs.CalculatorDialog
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedChip
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedIconButton
+import com.t8rin.imagetoolbox.core.ui.widget.enhanced.enhancedFlingBehavior
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.animateContentSizeNoClip
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.container
+import com.t8rin.imagetoolbox.core.ui.widget.modifier.fadingEdges
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.RoundedTextField
 
@@ -141,6 +153,16 @@ fun ResizeImageField(
             Spacer(modifier = Modifier.width(4.dp))
             heightField()
         }
+        Spacer(modifier = Modifier.height(8.dp))
+        QuickExactDimensionsRow(
+            currentWidth = imageInfo.width,
+            currentHeight = imageInfo.height,
+            enabled = enabled,
+            onApply = { width, height ->
+                onWidthChange(width)
+                onHeightChange(height)
+            }
+        )
         IcoSizeWarning(
             visible = imageInfo.run {
                 imageFormat == ImageFormat.Ico && (width > 256 || height > 256)
@@ -203,4 +225,63 @@ internal fun ResizeImageFieldImpl(
         initialValue = value.toBigDecimalOrNull(),
         onValueChange = { onValueChange(it.toInt().toString()) }
     )
+}
+
+private data class QuickDimensionPreset(
+    val label: String,
+    val width: Int,
+    val height: Int
+)
+
+@Composable
+private fun QuickExactDimensionsRow(
+    currentWidth: Int,
+    currentHeight: Int,
+    enabled: Boolean,
+    onApply: (width: Int, height: Int) -> Unit
+) {
+    val presets = remember {
+        listOf(
+            QuickDimensionPreset("413×531 Passport", 413, 531),
+            QuickDimensionPreset("600×600 2×2\" ID", 600, 600),
+            QuickDimensionPreset("200×230 Exam ID", 200, 230),
+            QuickDimensionPreset("300×100 Sign", 300, 100),
+            QuickDimensionPreset("140×60 Portal Sign", 140, 60),
+            QuickDimensionPreset("1080×1080 Square", 1080, 1080),
+            QuickDimensionPreset("1920×1080 FHD", 1920, 1080)
+        )
+    }
+    val listState = rememberLazyListState()
+
+    LazyRow(
+        state = listState,
+        modifier = Modifier
+            .fillMaxWidth()
+            .fadingEdges(listState),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        contentPadding = PaddingValues(horizontal = 2.dp),
+        flingBehavior = enhancedFlingBehavior()
+    ) {
+        items(
+            items = presets,
+            key = { it.label }
+        ) { preset ->
+            val selected = currentWidth == preset.width && currentHeight == preset.height
+            EnhancedChip(
+                selected = selected,
+                onClick = if (enabled) {
+                    { onApply(preset.width, preset.height) }
+                } else null,
+                selectedColor = MaterialTheme.colorScheme.primary,
+                shape = MaterialTheme.shapes.small,
+                defaultMinSize = 30.dp,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    text = preset.label,
+                    style = MaterialTheme.typography.labelMedium
+                )
+            }
+        }
+    }
 }

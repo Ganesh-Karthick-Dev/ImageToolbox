@@ -51,9 +51,11 @@ import com.t8rin.imagetoolbox.core.domain.image.model.Preset
 import com.t8rin.imagetoolbox.core.domain.model.MimeType
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
+import com.t8rin.imagetoolbox.core.resources.icons.Badge
 import com.t8rin.imagetoolbox.core.resources.icons.Behance
 import com.t8rin.imagetoolbox.core.resources.icons.Bluesky
 import com.t8rin.imagetoolbox.core.resources.icons.Build
+import com.t8rin.imagetoolbox.core.resources.icons.ContractEdit
 import com.t8rin.imagetoolbox.core.resources.icons.Delete
 import com.t8rin.imagetoolbox.core.resources.icons.Discord
 import com.t8rin.imagetoolbox.core.resources.icons.Facebook
@@ -167,6 +169,8 @@ fun ImageExportProfileSelector(
             contentDescription = stringResource(R.string.export_profiles),
             modifier = if (
                 activeBuiltIn == null ||
+                activeBuiltIn.platform == BuiltInImageExportProfile.Platform.PassportAndId ||
+                activeBuiltIn.platform == BuiltInImageExportProfile.Platform.SignatureAndDocument ||
                 activeBuiltIn.platform == BuiltInImageExportProfile.Platform.Telegram ||
                 activeBuiltIn.platform == BuiltInImageExportProfile.Platform.Web ||
                 activeBuiltIn.platform == BuiltInImageExportProfile.Platform.GitHub
@@ -269,6 +273,8 @@ fun ImageExportProfileSelector(
                                                 vertical = 8.dp
                                             ),
                                             iconPadding = if (
+                                                platform == BuiltInImageExportProfile.Platform.PassportAndId ||
+                                                platform == BuiltInImageExportProfile.Platform.SignatureAndDocument ||
                                                 platform == BuiltInImageExportProfile.Platform.Telegram ||
                                                 platform == BuiltInImageExportProfile.Platform.Web ||
                                                 platform == BuiltInImageExportProfile.Platform.GitHub
@@ -406,6 +412,8 @@ fun ImageExportProfileSelector(
 
 private val BuiltInImageExportProfile.Platform.icon: ImageVector
     get() = when (this) {
+        BuiltInImageExportProfile.Platform.PassportAndId -> Icons.Outlined.Badge
+        BuiltInImageExportProfile.Platform.SignatureAndDocument -> Icons.Outlined.ContractEdit
         BuiltInImageExportProfile.Platform.Web -> Icons.Rounded.Public
         BuiltInImageExportProfile.Platform.Instagram -> Icons.Rounded.Instagram
         BuiltInImageExportProfile.Platform.Facebook -> Icons.Rounded.Facebook

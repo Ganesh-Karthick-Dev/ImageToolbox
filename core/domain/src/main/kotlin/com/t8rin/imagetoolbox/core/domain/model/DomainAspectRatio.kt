@@ -65,7 +65,11 @@ sealed class DomainAspectRatio(
                 Numeric(widthProportion = 3f, heightProportion = 4f),
                 Numeric(widthProportion = 4f, heightProportion = 5f),
                 Numeric(widthProportion = 3f, heightProportion = 5f),
-                Numeric(widthProportion = 2f, heightProportion = 1f)
+                Numeric(widthProportion = 2f, heightProportion = 1f),
+                // Passport (35x45 mm) & Digital Signature standards
+                Numeric(widthProportion = 7f, heightProportion = 9f),
+                Numeric(widthProportion = 3f, heightProportion = 1f),
+                Numeric(widthProportion = 7f, heightProportion = 3f)
             )
         }
 

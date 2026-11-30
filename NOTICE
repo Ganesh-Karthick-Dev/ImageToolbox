@@ -1,0 +1,48 @@
+Pixelora Studio
+Copyright (c) 2026 Ganesh Karthick
+
+This product is a commercial white-label derivative work based on ImageToolbox:
+
+  ImageToolbox — An image editor for Android
+  Copyright (c) 2022–2026 T8RIN (Malik Mukhametzyanov)
+  https://github.com/T8RIN/ImageToolbox
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+================================================================================
+MODIFICATIONS FOR PIXELORA STUDIO
+================================================================================
+- Rebranded application identity, launcher assets, package ID
+  (com.ganeshkarthick.pixelora), and user-facing strings to Pixelora Studio.
+- Introduced Deep Violet, Electric Purple, and Charcoal Material 3 branding,
+  modernized dashboard quick-actions, and commercial document presets
+  (Passport/ID photo, Digital Signature, and Target KB quick presets).
+- Updated privacy defaults (analytics and crashlytics opt-in disabled by default),
+  hardened manifest permissions (removed MANAGE_EXTERNAL_STORAGE, READ_CONTACTS,
+  PROJECT_MEDIA, and FOREGROUND_SERVICE_MEDIA_PROJECTION; disabled cleartext HTTP),
+  removed GPL-2.0 DjVu decoder (djvu-coder) and non-commercial/unlicensed/trademarked
+  fonts, and removed placeholder Firebase configurations.
+
+================================================================================
+THIRD-PARTY NOTICES
+================================================================================
+- Bundled UI/watermark fonts retained in core/resources/src/main/res/font/
+  are licensed under the SIL Open Font License 1.1 (Bad Script, Caveat,
+  Comfortaa, Handjet, Jura, Montserrat, Nunito, Podkova, Ruslan Display,
+  Tektur, Ysabeau SC, Axotrel, Tokeely Brookings, Unisource) or the Bitstream
+  Vera / DejaVu Permissive & Public Domain license (DejaVu Sans).
+- In-app open-source license attributions are generated via AboutLibraries and
+  accessible from Settings -> About app -> Open Source Licenses.
+- See docs/COMMERCIAL_LICENSE_AUDIT.md and docs/DEPENDENCY_AUDIT.md for the full
+  inventory of third-party libraries, bundled fonts, models, and remaining
+  open license blockers prior to commercial distribution.

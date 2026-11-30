@@ -31,6 +31,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.t8rin.imagetoolbox.core.domain.BOOSTY_LINK
+import com.t8rin.imagetoolbox.core.domain.TON_SPACE_WALLET
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.VolunteerActivism
 import com.t8rin.imagetoolbox.core.settings.presentation.model.isFirstLaunch
@@ -51,7 +53,9 @@ fun DonateDialog(
     var isClosed by rememberSaveable {
         mutableStateOf(false)
     }
-    val showDialog = settings.appOpenCount % 12 == 0
+    val hasDonationOptions = BOOSTY_LINK.isNotBlank() || TON_SPACE_WALLET.isNotBlank()
+    val showDialog = hasDonationOptions
+            && settings.appOpenCount % 12 == 0
             && !settings.isFirstLaunch(false) && !isClosed
             && settings.donateDialogOpenCount != null
 

@@ -38,7 +38,6 @@ import coil3.size.Size
 import coil3.util.Logger
 import com.gemalto.jp2.coil.Jpeg2000Decoder
 import com.t8rin.awebp.coil.AnimatedWebPDecoder
-import com.t8rin.djvu_coder.coil.DjvuDecoder
 import com.t8rin.imagetoolbox.core.data.coil.AnimatedJxlDecoder
 import com.t8rin.imagetoolbox.core.data.coil.AnimatedPngDecoderFactory
 import com.t8rin.imagetoolbox.core.data.coil.Base64Fetcher
@@ -138,7 +137,6 @@ internal object ImageLoaderModule {
             add(Jpeg2000Decoder.Factory())
             add(QoiDecoder.Factory())
             add(PsdDecoder.Factory())
-            add(DjvuDecoder.Factory())
             add(Base64Fetcher.Factory())
             add(PdfDecoder.Factory())
             if (BuildConfig.DEBUG) add(TimeMeasureInterceptor)

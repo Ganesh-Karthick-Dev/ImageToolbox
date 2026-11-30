@@ -144,18 +144,6 @@ sealed class UiFontFamily(
         variable = false
     )
 
-    data object Catterdale : UiFontFamily(
-        type = DomainFontFamily.Catterdale.toFontType(),
-        name = "Catterdale",
-        variable = false
-    )
-
-    data object FRM32 : UiFontFamily(
-        type = DomainFontFamily.FRM32.toFontType(),
-        name = "FRM32",
-        variable = false
-    )
-
     data object TokeelyBrookings : UiFontFamily(
         type = DomainFontFamily.TokeelyBrookings.toFontType(),
         name = "Tokeely Brookings",
@@ -168,63 +156,9 @@ sealed class UiFontFamily(
         variable = true
     )
 
-    data object Nothing : UiFontFamily(
-        type = DomainFontFamily.Nothing.toFontType(),
-        name = "Nothing",
-        variable = false
-    )
-
-    data object WOPRTweaked : UiFontFamily(
-        type = DomainFontFamily.WOPRTweaked.toFontType(),
-        name = "WOPR Tweaked",
-        variable = false
-    )
-
-    data object AlegreyaSans : UiFontFamily(
-        type = DomainFontFamily.AlegreyaSans.toFontType(),
-        name = "Alegreya Sans",
-        variable = false
-    )
-
-    data object MinecraftGnu : UiFontFamily(
-        type = DomainFontFamily.MinecraftGnu.toFontType(),
-        name = "Minecraft GNU",
-        variable = false
-    )
-
-    data object GraniteFixed : UiFontFamily(
-        type = DomainFontFamily.GraniteFixed.toFontType(),
-        name = "Granite Fixed",
-        variable = false
-    )
-
-    data object NokiaPixel : UiFontFamily(
-        type = DomainFontFamily.NokiaPixel.toFontType(),
-        name = "Nokia Pixel",
-        variable = false
-    )
-
-    data object Ztivalia : UiFontFamily(
-        type = DomainFontFamily.Ztivalia.toFontType(),
-        name = "Ztivalia",
-        variable = false
-    )
-
     data object Axotrel : UiFontFamily(
         type = DomainFontFamily.Axotrel.toFontType(),
         name = "Axotrel",
-        variable = false
-    )
-
-    data object LcdOctagon : UiFontFamily(
-        type = DomainFontFamily.LcdOctagon.toFontType(),
-        name = "LCD Octagon",
-        variable = false
-    )
-
-    data object LcdMoving : UiFontFamily(
-        type = DomainFontFamily.LcdMoving.toFontType(),
-        name = "LCD Moving",
         variable = false
     )
 
@@ -287,20 +221,9 @@ sealed class UiFontFamily(
                 DejaVu,
                 BadScript,
                 RuslanDisplay,
-                Catterdale,
-                FRM32,
                 TokeelyBrookings,
                 Nunito,
-                Nothing,
-                WOPRTweaked,
-                AlegreyaSans,
-                MinecraftGnu,
-                GraniteFixed,
-                NokiaPixel,
-                Ztivalia,
                 Axotrel,
-                LcdOctagon,
-                LcdMoving,
                 Unisource,
                 System
             ).sortedBy { it.name }
@@ -379,20 +302,9 @@ fun DomainFontFamily.toUiFont(): UiFontFamily = when (this) {
     DomainFontFamily.DejaVu -> UiFontFamily.DejaVu
     DomainFontFamily.BadScript -> UiFontFamily.BadScript
     DomainFontFamily.RuslanDisplay -> UiFontFamily.RuslanDisplay
-    DomainFontFamily.Catterdale -> UiFontFamily.Catterdale
-    DomainFontFamily.FRM32 -> UiFontFamily.FRM32
     DomainFontFamily.TokeelyBrookings -> UiFontFamily.TokeelyBrookings
     DomainFontFamily.Nunito -> UiFontFamily.Nunito
-    DomainFontFamily.Nothing -> UiFontFamily.Nothing
-    DomainFontFamily.WOPRTweaked -> UiFontFamily.WOPRTweaked
-    DomainFontFamily.AlegreyaSans -> UiFontFamily.AlegreyaSans
-    DomainFontFamily.MinecraftGnu -> UiFontFamily.MinecraftGnu
-    DomainFontFamily.GraniteFixed -> UiFontFamily.GraniteFixed
-    DomainFontFamily.NokiaPixel -> UiFontFamily.NokiaPixel
-    DomainFontFamily.Ztivalia -> UiFontFamily.Ztivalia
     DomainFontFamily.Axotrel -> UiFontFamily.Axotrel
-    DomainFontFamily.LcdMoving -> UiFontFamily.LcdMoving
-    DomainFontFamily.LcdOctagon -> UiFontFamily.LcdOctagon
     DomainFontFamily.Unisource -> UiFontFamily.Unisource
     is DomainFontFamily.Custom -> UiFontFamily.Custom(
         name = name,

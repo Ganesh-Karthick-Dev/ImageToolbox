@@ -29,6 +29,8 @@ import com.t8rin.imagetoolbox.core.ui.theme.toColor
 object ColorTupleDefaults {
     val defaultColorTuples by lazy {
         listOf(
+            Color(0xFF7C3AED),
+            Color(0xFFA855F7),
             Color(0xFFf8130d),
             Color(0xFF7a000b),
             Color(0xFF8a3a00),
@@ -41,7 +43,6 @@ object ColorTupleDefaults {
             Color(0xFFfa64e1),
             Color(0xFFd7036a),
             Color(0xFFdb94fe),
-            Color(0xFF7b2bec),
             Color(0xFF022b6d),
             Color(0xFFFFFFFF),
             Color(0xFF000000),

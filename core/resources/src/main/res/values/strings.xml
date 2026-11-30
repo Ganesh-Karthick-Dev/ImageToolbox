@@ -15,9 +15,9 @@
   ~ along with this program.  If not, see <http://www.apache.org/licenses/LICENSE-2.0>.
   -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name" translatable="false">Image Toolbox</string>
-    <string name="app_launcher_name" translatable="false">Image Toolbox</string>
-    <string name="file_provider" translatable="false">com.t8rin.imagetoolbox.fileprovider</string>
+    <string name="app_name" translatable="false">Pixelora Studio</string>
+    <string name="app_launcher_name" translatable="false">Pixelora</string>
+    <string name="file_provider" translatable="false">com.ganeshkarthick.pixelora.fileprovider</string>
     <string name="smth_went_wrong">Something went wrong: %1$s</string>
     <string name="size">Size %1$s</string>
     <string name="loading">Loading…</string>
@@ -99,7 +99,7 @@
     <string name="no_palette">Cannot generate palette for given image</string>
     <string name="original">Original</string>
     <string name="folder">Output folder</string>
-    <string name="default_folder" translatable="false">Documents/ImageToolbox</string>
+    <string name="default_folder" translatable="false">Documents/Pixelora</string>
     <string name="def">Default</string>
     <string name="custom">Custom</string>
     <string name="unspecified">Unspecified</string>
@@ -136,14 +136,32 @@
     <string name="cannot_change_palette_while_dynamic_colors_applied">The app\'s color scheme cannot be changed while dynamic colors are turned on</string>
     <string name="pick_accent_color">App theme will be based on selected color</string>
     <string name="about_app">About app</string>
-    <string name="app_developer" translatable="false">Malik Mukhametzyanov</string>
-    <string name="app_developer_nick" translatable="false">T8RIN</string>
+    <string name="app_developer" translatable="false">Ganesh Karthick</string>
+    <string name="app_developer_nick" translatable="false">Pixelora Studio</string>
+    <string name="publisher_website">Website</string>
+    <string name="publisher_website_sub">Official Pixelora Studio website</string>
+    <string name="upstream_attribution_title">Open Source Attribution</string>
+    <string name="upstream_attribution_sub">Based on ImageToolbox by Malik Mukhametzyanov (T8RIN) • Apache 2.0</string>
+    <string name="pixelora_studio_tagline">Private, offline image &amp; document studio</string>
+    <string name="import_and_edit_photos">Import &amp; Edit Photos</string>
+    <string name="quick_studio_actions">Quick Studio Actions</string>
+    <string name="search_studio_tools_hint">Search studio tools (KB, PDF, OCR, EXIF…)</string>
+    <string name="quick_target_kb">Quick Target Size</string>
+    <string name="quick_exact_dimensions">Quick Exact Dimensions</string>
+    <string name="export_profile_passport_india_eu_uk">Passport Photo (35×45 mm • 413×531 px)</string>
+    <string name="export_profile_passport_us_2x2">US Passport &amp; Visa (2×2 in • 600×600 px)</string>
+    <string name="export_profile_id_pan_card_india">PAN Card Photo (213×213 px)</string>
+    <string name="export_profile_id_exam_photo_standard">Government / Exam ID Photo (200×230 px)</string>
+    <string name="export_profile_signature_standard_digital">Digital Signature Standard (300×100 px)</string>
+    <string name="export_profile_signature_exam_portal">Exam Portal Signature (140×60 px)</string>
+    <string name="export_profile_signature_pan_application">Application Signature (400×177 px)</string>
+    <string name="export_profile_document_stamp_square">Official Stamp / Seal (200×200 px)</string>
     <string name="no_updates">No updates found</string>
     <string name="issue_tracker">Issue tracker</string>
     <string name="issue_tracker_sub">Send bug reports and feature requests here</string>
     <string name="help_translate">Help translate</string>
     <string name="help_translate_sub">Correct translation mistakes or localize project to another languages</string>
-    <string name="weblate_info_sub">You can help translate Image Toolbox on Weblate. Improve existing translations or add your language to make the app available to more people.</string>
+    <string name="weblate_info_sub">You can help translate Pixelora Studio on Weblate. Improve existing translations or add your language to make the app available to more people.</string>
     <string name="understood">Got it</string>
     <string name="help_tips">Help &amp; Tips</string>
     <string name="tutorials_count">%1$d tutorials</string>
@@ -171,10 +189,10 @@
     <string name="help_tip_choose_tool_title">Choose the right tool</string>
     <string name="help_tip_choose_tool_subtitle">Use categories, search, favorites, and share actions to start in the right place</string>
     <string name="help_tip_choose_tool_page_title">Start from the best entry point</string>
-    <string name="help_tip_choose_tool_description">Image Toolbox has many focused tools, and many of them overlap at first glance. Start from the task you want to finish, then choose the tool that controls the most important part of the result: size, format, metadata, text, PDF pages, colors, or layout.</string>
+    <string name="help_tip_choose_tool_description">Pixelora Studio has many focused tools, and many of them overlap at first glance. Start from the task you want to finish, then choose the tool that controls the most important part of the result: size, format, metadata, text, PDF pages, colors, or layout.</string>
     <string name="help_tip_choose_tool_step_1">Use search when you know the action name, such as resize, PDF, EXIF, OCR, QR, or color.</string>
     <string name="help_tip_choose_tool_step_2">Open a category when you only know the task type, then pin frequent tools as favorites.</string>
-    <string name="help_tip_choose_tool_step_3">When another app shares an image into Image Toolbox, pick the tool from the share sheet flow.</string>
+    <string name="help_tip_choose_tool_step_3">When another app shares an image into Pixelora Studio, pick the tool from the share sheet flow.</string>
     <string name="help_tip_import_save_share_title">Import, save, and share results</string>
     <string name="help_tip_import_save_share_subtitle">Understand the usual flow from picking input to exporting the edited file</string>
     <string name="help_tip_import_save_share_page_title">Follow the common editing flow</string>
@@ -264,7 +282,7 @@
     <string name="help_tip_open_edit_directly_title">Open editor first</string>
     <string name="help_tip_open_edit_directly_subtitle">Skip preview when a shared image should go straight into editing</string>
     <string name="help_tip_open_edit_directly_page_title">Choose preview or edit as the first stop</string>
-    <string name="help_tip_open_edit_directly_description">Open Edit Instead Of Preview controls how an image opened from another app for viewing enters ImageToolbox. It either supplies the image to the editing tool chooser or opens Image Preview.</string>
+    <string name="help_tip_open_edit_directly_description">Open Edit Instead Of Preview controls how an image opened from another app for viewing enters Pixelora Studio. It either supplies the image to the editing tool chooser or opens Image Preview.</string>
     <string name="help_tip_open_edit_directly_step_1">Enable the setting when an externally opened image should go to tool selection for editing.</string>
     <string name="help_tip_open_edit_directly_step_2">Disable it to open Image Preview first when Android sends a supported image-view request.</string>
     <string name="help_tip_open_edit_directly_step_3">Open an image from another app to check the chosen entry behavior. Then choose the editing tool you need; this preference itself does not change image pixels.</string>
@@ -509,7 +527,7 @@
     <string name="help_tip_format_conversion_title">Convert image formats</string>
     <string name="help_tip_format_conversion_subtitle">Create JPEG, PNG, WebP, AVIF, JXL, and other copies without editing pixels manually</string>
     <string name="help_tip_format_conversion_page_title">Pick the format for the job</string>
-    <string name="help_tip_format_conversion_description">ImageToolbox supports JPEG/JPG, PNG, WebP, AVIF, HEIC/HEIF, JPEG XL, JPEG 2000, TIFF, BMP, QOI, ICO and GIF for image export. Dedicated decoders also open SVG, PSD, DjVu, PDF pages and supported camera RAW files. Input and output formats differ: for example, opening a PSD does not mean saving layered PSD files. PNG and WebP preserve transparency; JPEG/JPG does not support it. Choose the output format for compatibility, animation and metadata you need to keep.</string>
+    <string name="help_tip_format_conversion_description">Pixelora Studio supports JPEG/JPG, PNG, WebP, AVIF, HEIC/HEIF, JPEG XL, JPEG 2000, TIFF, BMP, QOI, ICO and GIF for image export. Dedicated decoders also open SVG, PSD, PDF pages and supported camera RAW files. Input and output formats differ: for example, opening a PSD does not mean saving layered PSD files. PNG and WebP preserve transparency; JPEG/JPG does not support it. Choose the output format for compatibility, animation and metadata you need to keep.</string>
     <string name="help_tip_format_conversion_step_1">Use JPEG for compatible photos, PNG for lossless images and alpha, and WebP for compact sharing.</string>
     <string name="help_tip_format_conversion_step_2">Adjust quality when the format supports it; lower values reduce size but can add artifacts.</string>
     <string name="help_tip_format_conversion_step_3">Keep originals until you verify the converted files open correctly in the target app.</string>
@@ -1179,11 +1197,11 @@
     <string name="decrypt">Decrypt</string>
     <string name="pick_file_to_start">Pick file to start</string>
     <string name="open_markup_project">Open project</string>
-    <string name="open_markup_project_sub">Continue editing a previously saved Image Toolbox project</string>
-    <string name="markup_project_open_failed">Unable to open Image Toolbox project</string>
-    <string name="markup_project_missing_data">Image Toolbox project is missing project data</string>
-    <string name="markup_project_corrupted">Image Toolbox project is corrupted</string>
-    <string name="unsupported_markup_project_version">Unsupported Image Toolbox project version: %1$d</string>
+    <string name="open_markup_project_sub">Continue editing a previously saved Pixelora Studio project</string>
+    <string name="markup_project_open_failed">Unable to open Pixelora Studio project</string>
+    <string name="markup_project_missing_data">Pixelora Studio project is missing project data</string>
+    <string name="markup_project_corrupted">Pixelora Studio project is corrupted</string>
+    <string name="unsupported_markup_project_version">Unsupported Pixelora Studio project version: %1$d</string>
     <string name="decryption">Decryption</string>
     <string name="encryption">Encryption</string>
     <string name="key">Key</string>
@@ -1214,7 +1232,7 @@
     <string name="group_options_by_type">Group options by type</string>
     <string name="group_options_by_type_sub">Groups options on the main screen by their type instead of a custom list arrangement</string>
     <string name="cannot_change_arrangement_while_options_grouping_enabled">Cannot change arrangement while option grouping is enabled</string>
-    <string name="default_prefix" translatable="false">ResizedImage</string>
+    <string name="default_prefix" translatable="false">Pixelora</string>
     <string name="edit_screenshot">Edit screenshot</string>
     <string name="secondary_customization">Secondary customization</string>
     <string name="screenshot">Screenshot</string>
@@ -1956,7 +1974,7 @@
     <string name="header_today">Today</string>
     <string name="header_yesterday">Yesterday</string>
     <string name="embedded_picker">Embedded Picker</string>
-    <string name="embedded_picker_sub">Image Toolbox\'s image picker</string>
+    <string name="embedded_picker_sub">Pixelora Studio\'s built-in image picker</string>
     <string name="no_permissions">No permissions</string>
     <string name="request">Request</string>
     <string name="pick_multiple_media">Pick Multiple Media</string>
@@ -2190,7 +2208,7 @@
     <string name="antialias">Antialias</string>
     <string name="antialias_sub">Enables antialiasing to prevent sharp edges</string>
     <string name="open_edit_instead_of_preview">Open Edit Instead Of Preview</string>
-    <string name="open_edit_instead_of_preview_sub">When you select image to open (preview) in ImageToolbox, edit selection sheet will be opened instead of previewing</string>
+    <string name="open_edit_instead_of_preview_sub">When you select image to open (preview) in Pixelora Studio, edit selection sheet will be opened instead of previewing</string>
     <string name="document_scanner">Document Scanner</string>
     <string name="document_scanner_sub">Scan documents and create PDF or separate images from them</string>
     <string name="click_to_start_scanning">Click to start scanning</string>
@@ -2482,7 +2500,7 @@
     <string name="webp_type_to_jxl_sub">Convert WEBP animations to JXL images</string>
     <string name="select_webp_image_to_start">Pick WEBP image to start</string>
     <string name="manage_storage_extra_types">No full access to files</string>
-    <string name="manage_storage_extra_types_sub">Allow all files access to see JXL, QOI and other images that are not recognized as images on Android. Without the permission Image Toolbox is unable to show those images</string>
+    <string name="manage_storage_extra_types_sub">Allow all files access to see JXL, QOI and other images that are not recognized as images on Android. Without the permission Pixelora Studio is unable to show those images</string>
     <string name="default_draw_color">Default Draw Color</string>
     <string name="default_draw_path_mode">Default Draw Path Mode</string>
     <string name="add_timestamp">Add Timestamp</string>
@@ -2496,7 +2514,7 @@
     <string name="ci_channel">CI channel</string>
     <string name="group">Group</string>
     <string name="ungroup">Ungroup</string>
-    <string name="image_toolbox_in_telegram">Image Toolbox in Telegram 🎉</string>
+    <string name="image_toolbox_in_telegram">Pixelora Studio Community</string>
     <string name="image_toolbox_in_telegram_sub">Join our chat where you can discuss anything you want and also look into the CI channel where I post betas and announcements</string>
     <string name="ci_channel_sub">Get notified about new versions of app, and read announcements</string>
     <string name="fit_description">Fit an image to given dimensions and apply blur or color to background</string>
@@ -3095,7 +3113,7 @@
     <string name="export_palette_sub">Export generated palette to different formats</string>
     <string name="add_color_palette_sub">Adds new color to current palette</string>
     <string name="palette_name_not_supported">%1$s format doesn\'t support providing palette name</string>
-    <string name="wallpapers_export_not_avaialbe">Due to Play Store policies, this feature cannot be included in the current build. To access this functionality, please download ImageToolbox from an alternative source. You can find the available builds on GitHub below.</string>
+    <string name="wallpapers_export_not_avaialbe">Due to Play Store policies, this feature cannot be included in the current build of Pixelora Studio.</string>
     <string name="open_github_page">Open Github page</string>
     <plurals name="color_count">
         <item quantity="one">%1$s color</item>
@@ -3485,7 +3503,7 @@
     <string name="grayscale_pdf_sub">Convert all document embedded images to grayscale</string>
     <string name="compress_pdf">Compress PDF</string>
     <string name="compress_pdf_sub">Optimize your document file size for easier sharing</string>
-    <string name="repair_info">ImageToolbox rebuilds the internal cross-reference table and regenerates the file structure from scratch. This can restore access to many files that \"cannot be opened\"</string>
+    <string name="repair_info">Pixelora Studio rebuilds the internal cross-reference table and regenerates the file structure from scratch. This can restore access to many files that \"cannot be opened\"</string>
     <string name="grayscale_info">This tool converts all document images to grayscale. Best for printing and reducing file size</string>
     <string name="metadata">Metadata</string>
     <string name="metadata_pdf_sub">Edit document properties for better privacy</string>
@@ -3548,7 +3566,7 @@
     <string name="keep_date_time_sub">Always preserve exif tags related to date and time, works independently of keep exif option</string>
     <string name="always_clear_exif">Always clear EXIF</string>
     <string name="always_clear_exif_sub">Remove image EXIF data on save, even when a tool requests keeping metadata</string>
-    <string name="add_imagetoolbox_metadata">Add ImageToolbox metadata</string>
+    <string name="add_imagetoolbox_metadata">Add Pixelora metadata</string>
     <string name="add_imagetoolbox_metadata_sub">Write the app version and configured image parameters to EXIF when saving</string>
     <string name="background_color_for_alpha_formats">Background Color For Alpha Formats</string>
     <string name="background_color_for_alpha_formats_sub">Adds ability to set background color for every image format with alpha support, when disabled this available for non alpha ones only</string>
@@ -3735,7 +3753,7 @@
     <string name="tool_usage_subtitle">%1$d opens • %2$s</string>
     <string name="no_usage_statistics">No usage statistics yet</string>
     <string name="no_usage_statistics_sub">Open a few tools and they will appear here automatically</string>
-    <string name="usage_statistics_info">Your usage statistics are stored only locally on your device. ImageToolbox uses them only to show your personal activity, favorite tools, and saved data insights</string>
+    <string name="usage_statistics_info">Your usage statistics are stored only locally on your device. Pixelora Studio uses them only to show your personal activity, favorite tools, and saved data insights</string>
     <string name="reset_usage_statistics">Reset usage statistics</string>
     <string name="reset_usage_statistics_sub">Tool opens, save stats, streak, saved data, and top format will be reset. App opens will stay unchanged.</string>
     <string name="search_keywords_single_edit">editor edit photo picture retouch adjust</string>
@@ -4417,7 +4435,7 @@
     <string name="delete_originals_after_save">Delete original files after saving</string>
     <string name="delete_originals_after_save_sub">Only successfully processed source files will be deleted</string>
     <string name="return_to_external_app_after_save">Return after saving external edits</string>
-    <string name="return_to_external_app_after_save_sub">Close Image Toolbox after saving an image opened for editing from another app</string>
+    <string name="return_to_external_app_after_save_sub">Close Pixelora Studio after saving an image opened for editing from another app</string>
     <string name="original_files_deleted">Original files deleted: %1$d</string>
     <string name="original_files_delete_failed">Failed to delete original files: %1$d</string>
     <string name="original_files_delete_result">Original files deleted: %1$d, failed: %2$d</string>
@@ -5353,7 +5371,7 @@
     <string name="depth_result">Depth result</string>
     <string name="depth_map">Depth map</string>
     <string name="custom_depth_map">Custom depth map</string>
-    <string name="custom_depth_map_sub">Optional. Reuse a grayscale or Image Toolbox depth map instead of estimating depth again</string>
+    <string name="custom_depth_map_sub">Optional. Reuse a grayscale or Pixelora Studio depth map instead of estimating depth again</string>
     <string name="depth_blur">Depth blur</string>
     <string name="depth_blur_sub">Keep the selected depth plane sharp and gradually blur objects outside it</string>
     <string name="depth_background_blur">Background blur</string>
@@ -6312,7 +6330,7 @@
     <string name="assistant_vision_lite">Vision Lite</string>
     <string name="assistant_vision_advanced">Vision Advanced</string>
     <string name="assistant_vision_max">Vision Max</string>
-    <string name="assistant_vision_photo_prompt">Describe this image and suggest useful edits in ImageToolbox.</string>
+    <string name="assistant_vision_photo_prompt">Describe this image and suggest useful edits in Pixelora Studio.</string>
     <string name="assistant_image_load_error">Could not read the image. Attach it again or choose another image.</string>
     <string name="assistant_photo_prompt">What can I do with these files?</string>
     <string name="assistant_prompt_placeholder">Ask a question</string>
@@ -6337,12 +6355,12 @@
     <string name="assistant_capabilities">- I explain resizing, cropping, conversion and settings.\n- I answer general questions.\n- I search photos by content and filters.</string>
     <string name="assistant_capabilities_text">- Image analysis requires Vision.</string>
     <string name="assistant_capabilities_vision">- I can analyze one attached photo.</string>
-    <string name="assistant_scope">I help with ImageToolbox: editing images and files, choosing tools and changing app settings.</string>
+    <string name="assistant_scope">I help with Pixelora Studio: editing images and files, choosing tools and changing app settings.</string>
     <string name="assistant_enabled_required">Enable Assistant in settings</string>
     <string name="assistant_history_save_error">Could not save conversation</string>
     <string name="assistant_latest_message">Latest message</string>
     <string name="assistant_empty_chat">How can I help?</string>
-    <string name="assistant_setup_description">Download a model to get help with ImageToolbox tools and settings. You can turn Assistant off if you do not need it.</string>
+    <string name="assistant_setup_description">Download a model to get help with Pixelora Studio tools and settings. You can turn Assistant off if you do not need it.</string>
     <string name="assistant_download_model">Download a model</string>
     <string name="assistant_disable">Turn off Assistant</string>
     <string name="assistant_input_too_long">The conversation is too long. Start a new conversation or shorten your question.</string>
@@ -6708,7 +6726,7 @@
     <string name="help_tip_setting_keep_date_time_step_1">Disable Always clear EXIF, then enable Keep Date Time when capture dates must survive export.</string>
     <string name="help_tip_setting_keep_date_time_step_2">To remove dates, disable both this option and EXIF preservation in the tool, or enable Always clear EXIF. The latter takes precedence and disables this control.</string>
     <string name="help_tip_setting_add_image_toolbox_metadata_description">Export metadata can record the app version and configured image parameters.</string>
-    <string name="help_tip_setting_add_image_toolbox_metadata_step_1">Disable Always clear EXIF before enabling Add ImageToolbox metadata.</string>
+    <string name="help_tip_setting_add_image_toolbox_metadata_step_1">Disable Always clear EXIF before enabling Add Pixelora metadata.</string>
     <string name="help_tip_setting_add_image_toolbox_metadata_step_2">Enable it for traceable exports, or leave it off when the saved file should not identify the app and processing parameters.</string>
     <string name="help_tip_setting_delete_originals_after_save_description">This option removes successfully processed source files after their results are saved.</string>
     <string name="help_tip_setting_delete_originals_after_save_step_1">Open Settings → Folder and turn Delete original files after saving on or off. It is unavailable while Overwrite Files is active.</string>
@@ -6755,7 +6773,7 @@
     <string name="help_tip_setting_cache_auto_clear_interval_description">The interval controls when automatic cleanup checks are due, not a timer for deleting exported images.</string>
     <string name="help_tip_setting_cache_auto_clear_interval_step_1">Enable Auto cache clearing, open Cleanup interval and choose every app launch, day, week or month.</string>
     <string name="help_tip_setting_cache_auto_clear_interval_step_2">Set Cache limit separately; an interval becoming due does not by itself mean the size threshold has been exceeded.</string>
-    <string name="help_tip_setting_restore_description">Restore accepts both settings backups and full ImageToolbox backups. Full backups also restore downloaded models and other app data. Wait until restoration finishes.</string>
+    <string name="help_tip_setting_restore_description">Restore accepts both settings backups and full Pixelora Studio backups. Full backups also restore downloaded models and other app data. Wait until restoration finishes.</string>
     <string name="help_tip_setting_restore_step_1">Open Restore and choose a backup previously created by the app. Keep a current backup first if you may need to undo the replacement.</string>
     <string name="help_tip_setting_restore_step_2">After successful restoration the screen is recreated. Re-select Output folder: the stored folder URI is cleared during restore.</string>
     <string name="help_tip_setting_reset_description">Reset returns app preferences to their defaults after confirmation.</string>
@@ -6776,7 +6794,7 @@
     <string name="help_tip_setting_check_updates_button_description">The manual update button starts a check immediately instead of waiting for app startup.</string>
     <string name="help_tip_setting_check_updates_button_step_1">Open Updates and press the Check for updates button.</string>
     <string name="help_tip_setting_check_updates_button_step_2">Review the result and any release information; enable Allow betas only if pre-release builds should be included.</string>
-    <string name="help_tip_setting_current_version_code_description">The version row shows which ImageToolbox build is installed.</string>
+    <string name="help_tip_setting_current_version_code_description">The version row shows which Pixelora Studio build is installed.</string>
     <string name="help_tip_setting_current_version_code_step_1">Open About app and read the version row when reporting a bug or comparing builds.</string>
     <string name="help_tip_setting_current_version_code_step_2">Tap the row for an update check; use App Logs or Send Logs for diagnostic details rather than guessing the version.</string>
     <string name="help_tip_setting_app_usage_statistics_description">Usage Statistics shows local app opens, tool launches and frequently used tools.</string>
@@ -6796,7 +6814,7 @@
     <string name="help_tip_setting_issue_tracker_step_2">Include app version, Android version and reproducible steps; attach logs when relevant. Opening the page does not submit a report.</string>
     <string name="help_tip_setting_free_software_partner_description">This entry opens the partner’s software channel when the entry is available.</string>
     <string name="help_tip_setting_free_software_partner_step_1">Open Free Software (Partner) from About app.</string>
-    <string name="help_tip_setting_free_software_partner_step_2">It is shown only for Russian locale in non-FOSS builds; it is an external link, not an ImageToolbox editing tool.</string>
+    <string name="help_tip_setting_free_software_partner_step_2">It is shown only for Russian locale in non-FOSS builds; it is an external link, not a Pixelora Studio editing tool.</string>
     <string name="help_tip_setting_telegram_group_description">The Telegram group is the community discussion destination.</string>
     <string name="help_tip_setting_telegram_group_step_1">Open Telegram chat to launch the group link.</string>
     <string name="help_tip_setting_telegram_group_step_2">Read or compose a message in Telegram; the app does not post a message automatically. Use Issue tracker for a structured bug report.</string>
@@ -6851,16 +6869,16 @@
     <string name="help_tip_setting_confetti_type_description">Confetti type chooses which particle shapes the celebration uses.</string>
     <string name="help_tip_setting_confetti_type_step_1">Enable Confetti so the type selector is available.</string>
     <string name="help_tip_setting_confetti_type_step_2">Open Confetti Type and select one of the displayed particle sets; color and harmonization remain separate settings.</string>
-    <string name="help_tip_setting_return_to_external_app_after_save_description">When ImageToolbox was opened by another app, this setting allows returning to that app after a successful save.</string>
+    <string name="help_tip_setting_return_to_external_app_after_save_description">When Pixelora Studio was opened by another app, this setting allows returning to that app after a successful save.</string>
     <string name="help_tip_setting_return_to_external_app_after_save_step_1">Enable Return After Save when completing edits started from another app.</string>
-    <string name="help_tip_setting_return_to_external_app_after_save_step_2">Disable it if you want to stay in ImageToolbox and continue working after saving; ordinary launches have no external app to return to.</string>
+    <string name="help_tip_setting_return_to_external_app_after_save_step_2">Disable it if you want to stay in Pixelora Studio and continue working after saving; ordinary launches have no external app to return to.</string>
     <string name="help_tip_setting_show_settings_in_landscape_description">Landscape settings visibility controls the settings panel used in the horizontal layout.</string>
     <string name="help_tip_setting_show_settings_in_landscape_step_1">Disable Fullscreen Settings if this option is unavailable.</string>
     <string name="help_tip_setting_show_settings_in_landscape_step_2">Enable or disable Show Settings In Landscape, then rotate the device to check the resulting layout.</string>
     <string name="help_tip_setting_fast_settings_side_description">The side button opens quick settings from a tool without leaving the current screen.</string>
     <string name="help_tip_setting_fast_settings_side_step_1">Enable Side Button and choose Start or End to place it at the corresponding side of the interface.</string>
     <string name="help_tip_setting_fast_settings_side_step_2">Open a tool and tap the edge control. Disable the setting to hide quick settings; Assistant has its own enable switch.</string>
-    <string name="help_tip_setting_ai_assistant_description">Assistant answers questions about ImageToolbox using a downloaded local model. Ordinary models use documentation and file metadata; Vision models also analyze an attached photo.</string>
+    <string name="help_tip_setting_ai_assistant_description">Assistant answers questions about Pixelora Studio using a downloaded local model. Ordinary models use documentation and file metadata; Vision models also analyze an attached photo.</string>
     <string name="help_tip_setting_ai_assistant_step_1">Open Assistant from the main screen or a tool. Choose Lite, Advanced or Max for text, or Vision Lite, Vision Advanced or Vision Max for image understanding, then download the model.</string>
     <string name="help_tip_setting_ai_assistant_step_2">Ask how to complete a task and open the suggested links yourself. To ask about visible contents, choose a Vision model and attach one photo; ordinary models receive file metadata instead of pixels.</string>
     <string name="help_tip_setting_ai_assistant_step_3">After the model download, conversations can run offline. Use the model selector to switch models, manage downloads or remove installed files.</string>
@@ -7518,7 +7536,7 @@
     <string name="filter_help_zoom_blur">Blurs detail outward from a selected center to imitate zooming during exposure. Center X/Y place the origin and blur size sets the strength.</string>
     <string name="model_gfpgan">Automatically detects and restores faces with GFPGAN v1.4, blending them into the original image. Strength controls the restoration amount.</string>
     <string name="model_dehazeformer">Removes atmospheric haze with DehazeFormer-T. Best suited to outdoor photos.</string>
-    <string name="help_tip_assistant_workflow_title">Ask Assistant about ImageToolbox</string>
+    <string name="help_tip_assistant_workflow_title">Ask Assistant about Pixelora Studio</string>
     <string name="help_tip_assistant_workflow_subtitle">Get instructions for a task and open the matching tools</string>
     <string name="help_tip_assistant_workflow_description">Assistant uses a downloaded model to explain tools and settings. Open it from the main screen or the Assistant tab in a tool’s settings panel. Starting from a tool can include its selected files and current parameters in your question.</string>
     <string name="help_tip_assistant_workflow_step_1">Choose a model in the chat and download it. If the Assistant button is hidden, enable Assistant in Settings.</string>
@@ -7536,7 +7554,7 @@
     <string name="help_tip_assistant_gallery_results">Tap a result to preview it, then open an editing tool when needed. If Assistant offers similar matches, check them before using them.</string>
     <string name="help_tip_assistant_models_title">Assistant models</string>
     <string name="help_tip_assistant_models_subtitle">Lite, Advanced, Max and three Vision models</string>
-    <string name="help_tip_assistant_models_description">The ordinary models answer questions about ImageToolbox using documented tools, settings and file metadata. They do not see attached image pixels. Model downloads and installed sizes are shown in the model selector.</string>
+    <string name="help_tip_assistant_models_description">The ordinary models answer questions about Pixelora Studio using documented tools, settings and file metadata. They do not see attached image pixels. Model downloads and installed sizes are shown in the model selector.</string>
     <string name="help_tip_assistant_models_step_1">Lite uses Qwen3 0.6B: start here for short instructions and devices with limited memory.</string>
     <string name="help_tip_assistant_models_step_2">Advanced uses Qwen3 1.7B: a larger text model for more detailed explanations and comparisons.</string>
     <string name="help_tip_assistant_models_step_3">Max uses Qwen3 8B: the largest ordinary text model. It needs more storage and RAM and may take longer to answer.</string>
@@ -7636,13 +7654,13 @@
     <string name="help_tip_ai_gallery_step_3">Enable Group people for face groups, names and merge suggestions. Use the detailed Semantic photo search guide for thresholds, hidden groups and deleting local search data.</string>
     <string name="help_tip_usage_statistics_title">View tool usage statistics</string>
     <string name="help_tip_usage_statistics_subtitle">Review local usage and reset the counters</string>
-    <string name="help_tip_usage_statistics_description">Usage Statistics summarizes recorded tool use. It helps you see which parts of ImageToolbox you use most. These counters describe app usage, not the contents or quality of your photos.</string>
+    <string name="help_tip_usage_statistics_description">Usage Statistics summarizes recorded tool use. It helps you see which parts of Pixelora Studio you use most. These counters describe app usage, not the contents or quality of your photos.</string>
     <string name="help_tip_usage_statistics_step_1">Open Usage Statistics and review the summary and per-tool entries.</string>
     <string name="help_tip_usage_statistics_step_2">Open the information dialog to read how the counters work before comparing them.</string>
     <string name="help_tip_usage_statistics_step_3">Reset usage statistics clears tool opens, save statistics, streak, saved data and top format. The app-open counter remains unchanged.</string>
     <string name="help_tip_libraries_licenses_title">Libraries and licenses</string>
     <string name="help_tip_libraries_licenses_subtitle">Find the components used by the app and their notices</string>
-    <string name="help_tip_libraries_licenses_description">The libraries screen lists third-party components used by ImageToolbox. A library license and a downloaded model’s license can be different; consult the relevant source when you need its exact terms.</string>
+    <string name="help_tip_libraries_licenses_description">The libraries screen lists third-party components used by Pixelora Studio. A library license and a downloaded model’s license can be different; consult the relevant source when you need its exact terms.</string>
     <string name="help_tip_libraries_licenses_step_1">Open Libraries and find the component you need.</string>
     <string name="help_tip_libraries_licenses_step_2">Open its details to read the available description and license information.</string>
     <string name="help_tip_libraries_licenses_step_3">For AI models, also open the model’s source link from its selector. A library entry does not replace the model’s own documentation.</string>
@@ -7672,7 +7690,7 @@
     <string name="disable">Disable</string>
     <string name="help_tip_format_jpeg_title">JPEG / JPG</string>
     <string name="help_tip_format_jpeg_subtitle">Compatible photos with adjustable lossy compression</string>
-    <string name="help_tip_format_jpeg_description">JPEG and JPG are two extensions for the same format. It suits photographs and smooth color transitions, but lossy compression can add blocks and halos around text and sharp edges. JPEG has no alpha channel: transparent areas receive the configured background color. Image Toolbox can copy supported EXIF metadata when metadata retention is enabled; file size also depends on dimensions and metadata, not only quality.</string>
+    <string name="help_tip_format_jpeg_description">JPEG and JPG are two extensions for the same format. It suits photographs and smooth color transitions, but lossy compression can add blocks and halos around text and sharp edges. JPEG has no alpha channel: transparent areas receive the configured background color. Pixelora Studio can copy supported EXIF metadata when metadata retention is enabled; file size also depends on dimensions and metadata, not only quality.</string>
     <string name="help_tip_format_jpeg_step_1">Use quality 0–100 to balance size and visible artifacts. A value of 100 does not restore detail already lost in the source JPEG.</string>
     <string name="help_tip_format_jpeg_step_2">Choose the background color before exporting transparent images. Use PNG or WebP if transparency must remain.</string>
     <string name="help_tip_format_jpeg_step_3">Avoid repeated lossy saves. Keep an original and compare the exported photo at its intended display size.</string>
@@ -7773,7 +7791,7 @@
     <string name="help_tip_format_j2k_step_3">Keep metadata separately when needed and retain the source until the imported result is verified.</string>
     <string name="help_tip_format_tiff_title">TIFF / TIF</string>
     <string name="help_tip_format_tiff_subtitle">Raster interchange with selectable compression schemes</string>
-    <string name="help_tip_format_tiff_description">TIFF and TIF are extensions of the same container format. The app lets you choose compression schemes such as LZW, Deflate, PackBits, JPEG, and fax variants. These are not interchangeable: JPEG is lossy, fax compression is intended for monochrome documents, and decoder support varies. Supported EXIF can be retained. Image Toolbox’s ordinary TIFF export saves a static image and composites transparency with the configured background.</string>
+    <string name="help_tip_format_tiff_description">TIFF and TIF are extensions of the same container format. The app lets you choose compression schemes such as LZW, Deflate, PackBits, JPEG, and fax variants. These are not interchangeable: JPEG is lossy, fax compression is intended for monochrome documents, and decoder support varies. Supported EXIF can be retained. Pixelora Studio’s ordinary TIFF export saves a static image and composites transparency with the configured background.</string>
     <string name="help_tip_format_tiff_step_1">Prefer LZW or Deflate for general lossless raster interchange, and test the receiving editor.</string>
     <string name="help_tip_format_tiff_step_2">Use fax schemes only for suitable black-and-white documents; choose JPEG compression only when loss is acceptable.</string>
     <string name="help_tip_format_tiff_step_3">Check the background before export. Use PNG or another alpha-capable output when transparency must remain.</string>
@@ -7791,7 +7809,7 @@
     <string name="help_tip_format_qoi_step_3">Keep metadata separately if needed and use PNG for recipients without QOI support.</string>
     <string name="help_tip_format_ico_title">ICO</string>
     <string name="help_tip_format_ico_subtitle">One icon file with several raster sizes</string>
-    <string name="help_tip_format_ico_description">ICO is a container used for desktop icons and website favicons. Image Toolbox writes one .ico containing 16, 32, 48, 64, 128, and 256 pixel square images. Each size is fitted from the source, with transparency for unused space. There is no quality slider and no EXIF writing. Small icons need simpler shapes than large artwork: automatic resizing cannot make tiny text legible.</string>
+    <string name="help_tip_format_ico_description">ICO is a container used for desktop icons and website favicons. Pixelora Studio writes one .ico containing 16, 32, 48, 64, 128, and 256 pixel square images. Each size is fitted from the source, with transparency for unused space. There is no quality slider and no EXIF writing. Small icons need simpler shapes than large artwork: automatic resizing cannot make tiny text legible.</string>
     <string name="help_tip_format_ico_step_1">Use a clear source with transparent surroundings and enough resolution for the largest icon.</string>
     <string name="help_tip_format_ico_step_2">Inspect the 16 and 32 pixel results for recognizable outlines and readable contrast.</string>
     <string name="help_tip_format_ico_step_3">Check the destination’s icon requirements; an ICO file is different from an Android launcher icon resource set.</string>
@@ -7809,7 +7827,7 @@
     <string name="help_tip_format_apng_step_3">Use the animation tools for motion; ordinary PNG conversion creates a static image.</string>
     <string name="help_tip_format_svg_title">SVG</string>
     <string name="help_tip_format_svg_subtitle">Vector graphics and rasterization at a chosen size</string>
-    <string name="help_tip_format_svg_description">SVG describes graphics with shapes, paths, and text rather than a fixed pixel grid. It is useful for scalable icons and illustrations. Image Toolbox can render imported SVG to a raster image and create traced vector graphics in SVG Maker. Raster export fixes the resolution and no longer scales indefinitely. Tracing a photograph approximates shapes and colors; it does not recover an original editable vector design or preserve arbitrary embedded behavior.</string>
+    <string name="help_tip_format_svg_description">SVG describes graphics with shapes, paths, and text rather than a fixed pixel grid. It is useful for scalable icons and illustrations. Pixelora Studio can render imported SVG to a raster image and create traced vector graphics in SVG Maker. Raster export fixes the resolution and no longer scales indefinitely. Tracing a photograph approximates shapes and colors; it does not recover an original editable vector design or preserve arbitrary embedded behavior.</string>
     <string name="help_tip_format_svg_step_1">Choose enough raster dimensions before exporting SVG to PNG or JPEG.</string>
     <string name="help_tip_format_svg_step_2">Use SVG Maker for tracing and compare shape detail against file size.</string>
     <string name="help_tip_format_svg_step_3">Check fonts, strokes, and transparent areas in the receiving viewer because rendering can differ.</string>
@@ -7821,19 +7839,19 @@
     <string name="help_tip_format_pdf_step_3">Review metadata, annotations, passwords, and OCR separately; a visually correct page does not establish which document data remains.</string>
     <string name="help_tip_format_raw_title">Camera RAW / DNG</string>
     <string name="help_tip_format_raw_subtitle">Develop sensor data before raster export</string>
-    <string name="help_tip_format_raw_description">RAW is a family of camera formats, including DNG and supported manufacturer formats, not a single universal encoding. Files may contain sensor data and an embedded camera preview. Image Toolbox can use that preview or develop supported RAW data with white balance, exposure, highlight recovery, demosaicing, and output color settings. Conversion produces a rendered raster image rather than a new camera RAW. Support depends on the camera and decoder.</string>
+    <string name="help_tip_format_raw_description">RAW is a family of camera formats, including DNG and supported manufacturer formats, not a single universal encoding. Files may contain sensor data and an embedded camera preview. Pixelora Studio can use that preview or develop supported RAW data with white balance, exposure, highlight recovery, demosaicing, and output color settings. Conversion produces a rendered raster image rather than a new camera RAW. Support depends on the camera and decoder.</string>
     <string name="help_tip_format_raw_step_1">Disable Embedded Preview to apply development controls, and compare white balance and bright detail.</string>
     <string name="help_tip_format_raw_step_2">Use half-size output for quicker previews; choose full size when fine detail or cropping matters.</string>
     <string name="help_tip_format_raw_step_3">Keep the camera original. A rendered JPEG, PNG, or TIFF cannot recover the original sensor data.</string>
     <string name="help_tip_format_psd_title">PSD</string>
     <string name="help_tip_format_psd_subtitle">Import Photoshop raster content as an image</string>
-    <string name="help_tip_format_psd_description">PSD is an editing document format that can contain layers, masks, text, and effects. The app’s PSD decoder imports supported rendered image content for viewing and conversion. This does not turn Image Toolbox into a Photoshop document editor or preserve the source layer structure in a PNG or JPEG export. Compatibility depends on the PSD features and available rendered content. Keep the original for later work in a layer-aware editor.</string>
+    <string name="help_tip_format_psd_description">PSD is an editing document format that can contain layers, masks, text, and effects. The app’s PSD decoder imports supported rendered image content for viewing and conversion. This does not turn Pixelora Studio into a Photoshop document editor or preserve the source layer structure in a PNG or JPEG export. Compatibility depends on the PSD features and available rendered content. Keep the original for later work in a layer-aware editor.</string>
     <string name="help_tip_format_psd_step_1">Check the preview against the source document, especially around masks, effects, and transparency.</string>
     <string name="help_tip_format_psd_step_2">Export to PNG when transparent rendered pixels matter, or JPEG for a flattened photo copy.</string>
     <string name="help_tip_format_psd_step_3">Do not replace the PSD master with a raster export if editable layers or text are still needed.</string>
     <string name="help_tip_format_djvu_title">DjVu / DJV</string>
     <string name="help_tip_format_djvu_subtitle">Import scanned document pages</string>
-    <string name="help_tip_format_djvu_description">DjVu is a document format often used for scanned books and pages. It can separate foreground text and backgrounds and can contain several pages. Image Toolbox’s decoder renders supported DjVu content for preview and image conversion; this is not an export back to a DjVu document. A raster copy does not preserve searchable text, page structure, or the source’s compression layers. Keep the original document when those features matter.</string>
+    <string name="help_tip_format_djvu_description">DjVu is a document format often used for scanned books and pages. It can separate foreground text and backgrounds and can contain several pages. Pixelora Studio’s decoder renders supported DjVu content for preview and image conversion; this is not an export back to a DjVu document. A raster copy does not preserve searchable text, page structure, or the source’s compression layers. Keep the original document when those features matter.</string>
     <string name="help_tip_format_djvu_step_1">Inspect small letters and page backgrounds after rendering, using enough resolution for the destination.</string>
     <string name="help_tip_format_djvu_step_2">Use PNG for sharp page graphics or compare JPEG for photographic scans.</string>
     <string name="help_tip_format_djvu_step_3">Keep the original DjVu and verify which page is being converted before saving a static image.</string>
@@ -7852,7 +7870,7 @@
     <string name="assistant_gallery_empty">No photos matched these conditions among the photos available to the app.</string>
     <string name="assistant_gallery_found">Matching photos: %1$d. You can narrow the search in your next message.</string>
     <string name="assistant_gallery_no_search">Start a photo search before narrowing it or asking for more results.</string>
-    <string name="assistant_gallery_parse_error">Please clarify what photos to find: describe the content, name people, dates, an album or a filename. I can also help with ImageToolbox tools and settings.</string>
+    <string name="assistant_gallery_parse_error">Please clarify what photos to find: describe the content, name people, dates, an album or a filename. I can also help with Pixelora Studio tools and settings.</string>
     <string name="assistant_gallery_open">Open gallery</string>
     <string name="assistant_gallery_invalid_date">Please clarify the date or range, for example “July 2026” or “2026-07-01 to 2026-07-31”. Check that the dates exist and the range ends after it starts.</string>
     <string name="assistant_gallery_missing_literal">Specify an album or filename after the filter name. Put names containing spaces in quotes.</string>

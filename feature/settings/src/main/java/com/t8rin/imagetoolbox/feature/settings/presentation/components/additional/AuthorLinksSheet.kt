@@ -31,16 +31,18 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import com.t8rin.imagetoolbox.core.domain.AUTHOR_EMAIL
 import com.t8rin.imagetoolbox.core.domain.AUTHOR_GITHUB
-import com.t8rin.imagetoolbox.core.domain.AUTHOR_TELEGRAM
+import com.t8rin.imagetoolbox.core.domain.PUBLISHER_WEBSITE
+import com.t8rin.imagetoolbox.core.domain.SUPPORT_EMAIL
+import com.t8rin.imagetoolbox.core.domain.UPSTREAM_GITHUB_LINK
 import com.t8rin.imagetoolbox.core.resources.Icons
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.resources.icons.AlternateEmail
 import com.t8rin.imagetoolbox.core.resources.icons.Forum
 import com.t8rin.imagetoolbox.core.resources.icons.Github
+import com.t8rin.imagetoolbox.core.resources.icons.License
 import com.t8rin.imagetoolbox.core.resources.icons.Link
-import com.t8rin.imagetoolbox.core.resources.icons.Telegram
+import com.t8rin.imagetoolbox.core.resources.icons.Public
 import com.t8rin.imagetoolbox.core.settings.presentation.provider.LocalSettingsState
 import com.t8rin.imagetoolbox.core.ui.theme.blend
 import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.shareText
@@ -96,13 +98,13 @@ fun AuthorLinksSheet(
                     PreferenceItem(
                         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                         onClick = {
-                            linkHandler.openUri(AUTHOR_TELEGRAM)
+                            linkHandler.openUri(PUBLISHER_WEBSITE)
                         },
                         endIcon = Icons.Rounded.Link,
                         shape = ShapeDefaults.top,
-                        title = stringResource(R.string.telegram),
-                        startIcon = Icons.Rounded.Telegram,
-                        subtitle = stringResource(R.string.app_developer_nick),
+                        title = stringResource(R.string.publisher_website),
+                        startIcon = Icons.Rounded.Public,
+                        subtitle = PUBLISHER_WEBSITE,
                         overrideIconShapeContentColor = true
                     )
                 }
@@ -113,18 +115,18 @@ fun AuthorLinksSheet(
                         runCatching {
                             activity!!.startActivity(
                                 Intent(Intent.ACTION_SENDTO).apply {
-                                    data = "mailto:$AUTHOR_EMAIL".toUri()
+                                    data = "mailto:$SUPPORT_EMAIL".toUri()
                                 }
                             )
                         }.onFailure {
-                            appContext.shareText(AUTHOR_EMAIL)
+                            appContext.shareText(SUPPORT_EMAIL)
                         }
                     },
                     shape = ShapeDefaults.center,
                     endIcon = Icons.Rounded.Link,
                     title = stringResource(R.string.email),
                     startIcon = Icons.Rounded.AlternateEmail,
-                    subtitle = AUTHOR_EMAIL
+                    subtitle = SUPPORT_EMAIL
                 )
                 Spacer(Modifier.height(4.dp))
                 PreferenceItem(
@@ -133,10 +135,22 @@ fun AuthorLinksSheet(
                         linkHandler.openUri(AUTHOR_GITHUB)
                     },
                     endIcon = Icons.Rounded.Link,
-                    shape = ShapeDefaults.bottom,
+                    shape = ShapeDefaults.center,
                     title = stringResource(R.string.github),
                     startIcon = Icons.Rounded.Github,
-                    subtitle = stringResource(R.string.app_developer_nick)
+                    subtitle = stringResource(R.string.app_developer)
+                )
+                Spacer(Modifier.height(4.dp))
+                PreferenceItem(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    onClick = {
+                        linkHandler.openUri(UPSTREAM_GITHUB_LINK)
+                    },
+                    endIcon = Icons.Rounded.Link,
+                    shape = ShapeDefaults.bottom,
+                    title = stringResource(R.string.upstream_attribution_title),
+                    startIcon = Icons.Outlined.License,
+                    subtitle = stringResource(R.string.upstream_attribution_sub)
                 )
                 Spacer(Modifier.height(16.dp))
             }

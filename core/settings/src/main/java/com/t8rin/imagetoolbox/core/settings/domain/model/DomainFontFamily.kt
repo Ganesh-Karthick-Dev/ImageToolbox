@@ -31,20 +31,9 @@ sealed class DomainFontFamily(val ordinal: Int) {
     data object DejaVu : DomainFontFamily(9)
     data object BadScript : DomainFontFamily(10)
     data object RuslanDisplay : DomainFontFamily(11)
-    data object Catterdale : DomainFontFamily(12)
-    data object FRM32 : DomainFontFamily(13)
     data object TokeelyBrookings : DomainFontFamily(14)
     data object Nunito : DomainFontFamily(15)
-    data object Nothing : DomainFontFamily(16)
-    data object WOPRTweaked : DomainFontFamily(17)
-    data object AlegreyaSans : DomainFontFamily(18)
-    data object MinecraftGnu : DomainFontFamily(19)
-    data object GraniteFixed : DomainFontFamily(20)
-    data object NokiaPixel : DomainFontFamily(21)
-    data object Ztivalia : DomainFontFamily(22)
     data object Axotrel : DomainFontFamily(23)
-    data object LcdOctagon : DomainFontFamily(24)
-    data object LcdMoving : DomainFontFamily(25)
     data object Unisource : DomainFontFamily(26)
     data object System : DomainFontFamily(0)
 
@@ -88,21 +77,12 @@ sealed class DomainFontFamily(val ordinal: Int) {
                 9 -> DejaVu
                 10 -> BadScript
                 11 -> RuslanDisplay
-                12 -> Catterdale
-                13 -> FRM32
                 14 -> TokeelyBrookings
                 15 -> Nunito
-                16 -> Nothing
-                17 -> WOPRTweaked
-                18 -> AlegreyaSans
-                19 -> MinecraftGnu
-                20 -> GraniteFixed
-                21 -> NokiaPixel
-                22 -> Ztivalia
                 23 -> Axotrel
-                24 -> LcdOctagon
-                25 -> LcdMoving
                 26 -> Unisource
+                // Removed non-commercial / unlicensed / trademarked / copyleft fonts map safely to System
+                12, 13, 16, 17, 18, 19, 20, 21, 22, 24, 25 -> System
                 else -> null
             }
 

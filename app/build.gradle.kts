@@ -19,12 +19,24 @@
 
 import com.android.build.api.artifact.SingleArtifact
 import com.t8rin.imagetoolbox.OptimizeReleaseApksTask
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.image.toolbox.application)
     alias(libs.plugins.image.toolbox.hilt)
     id("androidx.baselineprofile")
 }
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.isFile) {
+        keystorePropertiesFile.inputStream().use(::load)
+    }
+}
+
+fun releaseCredential(envKey: String, propKey: String): String? =
+    System.getenv(envKey)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propKey)?.takeIf { it.isNotBlank() }
 
 android {
     val supportedAbi = arrayOf("armeabi-v7a", "arm64-v8a", "x86_64")
@@ -34,8 +46,7 @@ android {
     defaultConfig {
         vectorDrawables.useSupportLibrary = true
 
-        //Maintained for compatibility with old version
-        applicationId = "ru.tech.imageresizershrinker"
+        applicationId = "com.ganeshkarthick.pixelora"
 
         versionCode = libs.versions.versionCode.get().toIntOrNull()
         versionName = System.getenv("VERSION_NAME") ?: libs.versions.versionName.get()
@@ -44,6 +55,25 @@ android {
             abiFilters.clear()
             //noinspection ChromeOsAbiSupport
             abiFilters += supportedAbi.toSet()
+        }
+    }
+
+    signingConfigs {
+        val storePath = releaseCredential("PIXELORA_KEYSTORE_PATH", "storeFile")
+        val storePass = releaseCredential("PIXELORA_KEYSTORE_PASSWORD", "storePassword")
+        val alias = releaseCredential("PIXELORA_KEY_ALIAS", "keyAlias")
+        val keyPass = releaseCredential("PIXELORA_KEY_PASSWORD", "keyPassword")
+
+        if (storePath != null && storePass != null && alias != null && keyPass != null) {
+            create("release") {
+                storeFile = rootProject.file(storePath)
+                storePassword = storePass
+                keyAlias = alias
+                keyPassword = keyPass
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
         }
     }
 
@@ -68,18 +98,19 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            resValue("string", "app_launcher_name", "Image Toolbox DEBUG")
-            resValue("string", "file_provider", "com.t8rin.imagetoolbox.fileprovider.debug")
+            resValue("string", "app_launcher_name", "Pixelora DEBUG")
+            resValue("string", "file_provider", "com.ganeshkarthick.pixelora.fileprovider.debug")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            resValue("string", "app_launcher_name", "Image Toolbox")
-            resValue("string", "file_provider", "com.t8rin.imagetoolbox.fileprovider")
+            resValue("string", "app_launcher_name", "Pixelora")
+            resValue("string", "file_provider", "com.ganeshkarthick.pixelora.fileprovider")
         }
         create("benchmark") {
             initWith(buildTypes.getByName("release"))
@@ -137,7 +168,7 @@ android {
 }
 
 base {
-    archivesName = "image-toolbox-${android.defaultConfig.versionName}"
+    archivesName = "pixelora-studio-${android.defaultConfig.versionName}"
 }
 
 aboutLibraries {
@@ -207,13 +238,20 @@ androidComponents {
             ?.extra
             ?.get("gmsEnabled") == true
 
+        val hasGoogleServicesConfig = listOf(
+            "google-services.json",
+            "src/$flavorName/google-services.json",
+            "src/$flavorName/debug/google-services.json",
+            "src/$flavorName/release/google-services.json"
+        ).any { file(it).isFile }
+
         tasks.configureEach {
             val isTargetTask = listOf("GoogleServices", "Crashlytics").any { marker ->
                 name.contains(marker)
             } && name.contains(flavorCap)
 
             if (isTargetTask) {
-                enabled = gmsEnabled
+                enabled = gmsEnabled && hasGoogleServicesConfig
             }
         }
     }

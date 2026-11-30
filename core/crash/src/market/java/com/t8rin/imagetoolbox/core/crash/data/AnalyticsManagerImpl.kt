@@ -48,33 +48,38 @@ internal object AnalyticsManagerImpl : AnalyticsManager {
     override var allowCollectAnalytics: Boolean = false
 
     override fun updateAnalyticsCollectionEnabled(value: Boolean) {
-        analytics.setAnalyticsCollectionEnabled(value)
+        runCatching { analytics.setAnalyticsCollectionEnabled(value) }
         allowCollectAnalytics = value
     }
 
     override fun updateAllowCollectCrashlytics(value: Boolean) {
-        crashlytics.isCrashlyticsCollectionEnabled = value
-        allowCollectCrashlytics = value
-
-        if (value) {
-            crashlytics.sendUnsentReports()
+        runCatching {
+            crashlytics.isCrashlyticsCollectionEnabled = value
+            if (value) {
+                crashlytics.sendUnsentReports()
+            }
         }
+        allowCollectCrashlytics = value
     }
 
     override fun sendReport(throwable: Throwable) {
         if (allowCollectCrashlytics && !throwable.isExpectedFailure()) {
-            crashlytics.apply {
-                recordException(throwable)
-                sendUnsentReports()
+            runCatching {
+                crashlytics.apply {
+                    recordException(throwable)
+                    sendUnsentReports()
+                }
             }
         }
     }
 
     override fun registerScreenOpen(screenName: String) {
         if (allowCollectAnalytics) {
-            analytics.apply {
-                logEvent(Event.SELECT_CONTENT) { param(Param.CONTENT_TYPE, screenName) }
-                logEvent(screenName) { param(Param.CONTENT, deviceInfo()) }
+            runCatching {
+                analytics.apply {
+                    logEvent(Event.SELECT_CONTENT) { param(Param.CONTENT_TYPE, screenName) }
+                    logEvent(screenName) { param(Param.CONTENT, deviceInfo()) }
+                }
             }
         }
     }
@@ -84,7 +89,9 @@ internal object AnalyticsManagerImpl : AnalyticsManager {
         metric: String
     ) {
         if (allowCollectAnalytics) {
-            analytics.logEvent(tag) { param(Param.CONTENT, metric) }
+            runCatching {
+                analytics.logEvent(tag) { param(Param.CONTENT, metric) }
+            }
         }
     }
 

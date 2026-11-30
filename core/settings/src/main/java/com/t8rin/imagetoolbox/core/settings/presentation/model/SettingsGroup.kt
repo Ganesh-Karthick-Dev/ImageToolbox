@@ -52,7 +52,6 @@ import com.t8rin.imagetoolbox.core.resources.icons.ResponsiveLayout
 import com.t8rin.imagetoolbox.core.resources.icons.Routine
 import com.t8rin.imagetoolbox.core.resources.icons.Shadow
 import com.t8rin.imagetoolbox.core.resources.icons.SquareFoot
-import java.util.Locale
 
 sealed class SettingsGroup(
     val id: Int,
@@ -67,8 +66,7 @@ sealed class SettingsGroup(
         titleId = R.string.contact_me,
         settingsList = listOf(
             Setting.Author,
-            Setting.SendLogs,
-            Setting.Donate
+            Setting.SendLogs
         ),
         initialState = true
     )
@@ -332,9 +330,6 @@ sealed class SettingsGroup(
             Setting.OpenSourceLicenses,
             Setting.HelpTranslate,
             Setting.IssueTracker,
-            Setting.FreeSoftwarePartner.takeIf { !Flavor.isFoss() && Locale.getDefault().language == "ru" },
-            Setting.TelegramGroup,
-            Setting.TelegramChannel,
             Setting.SourceCode,
             Setting.HelpTips,
             Setting.DebugMenu.takeIf { BuildConfig.DEBUG }

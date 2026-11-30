@@ -67,7 +67,10 @@ class BuiltInImageExportProfileTest {
     @Test
     fun socialProfilesUpscaleOnlyWhenCropNeedsToFillCanvas() {
         entries
-            .filter { it.platform != BuiltInImageExportProfile.Platform.Web }
+            .filter {
+                it.platform != BuiltInImageExportProfile.Platform.Web &&
+                    it.platform != BuiltInImageExportProfile.Platform.SignatureAndDocument
+            }
             .filter { it.id != "telegram_sticker" }
             .filter { it.profile.imageInfo.resizeType is ResizeType.CenterCrop }
             .forEach { entry ->
@@ -78,7 +81,40 @@ class BuiltInImageExportProfileTest {
 
     @Test
     fun containsExpectedNumberOfBuiltInProfiles() {
-        assertEquals(61, entries.size)
+        assertEquals(69, entries.size)
+    }
+
+    @Test
+    fun passportAndIdProfilesHaveValidDimensionsAndFormat() {
+        val passportProfiles = entries.filter {
+            it.platform == BuiltInImageExportProfile.Platform.PassportAndId
+        }
+        assertEquals(4, passportProfiles.size)
+
+        val standardPassport = passportProfiles.first { it.id == "passport_india_eu_uk" }.profile
+        assertEquals(413, standardPassport.imageInfo.width)
+        assertEquals(531, standardPassport.imageInfo.height)
+        assertEquals(ImageFormat.Jpg, standardPassport.imageInfo.imageFormat)
+
+        val usPassport = passportProfiles.first { it.id == "passport_us_2x2" }.profile
+        assertEquals(600, usPassport.imageInfo.width)
+        assertEquals(600, usPassport.imageInfo.height)
+    }
+
+    @Test
+    fun signatureAndDocumentProfilesUseExactDimensions() {
+        val signatureProfiles = entries.filter {
+            it.platform == BuiltInImageExportProfile.Platform.SignatureAndDocument
+        }
+        assertEquals(4, signatureProfiles.size)
+
+        val digitalSignature = signatureProfiles.first { it.id == "signature_standard_digital" }.profile
+        assertEquals(300, digitalSignature.imageInfo.width)
+        assertEquals(100, digitalSignature.imageInfo.height)
+        assertEquals(ResizeType.Explicit, digitalSignature.imageInfo.resizeType)
+
+        val officialStamp = signatureProfiles.first { it.id == "document_stamp_square" }.profile
+        assertEquals(ImageFormat.Png.Lossless, officialStamp.imageInfo.imageFormat)
     }
 
     @Test

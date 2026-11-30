@@ -30,6 +30,8 @@ data class BuiltInImageExportProfile(
 ) {
 
     enum class Platform {
+        PassportAndId,
+        SignatureAndDocument,
         Web,
         Instagram,
         Facebook,
@@ -53,6 +55,76 @@ data class BuiltInImageExportProfile(
     companion object {
         val entries: List<BuiltInImageExportProfile> by lazy {
             listOf(
+                documentJpgProfile(
+                    id = "passport_india_eu_uk",
+                    platform = Platform.PassportAndId,
+                    titleRes = R.string.export_profile_passport_india_eu_uk,
+                    width = 413,
+                    height = 531,
+                    quality = 95,
+                    resizeType = ResizeType.CenterCrop(upscaleToFitCanvas = true)
+                ),
+                documentJpgProfile(
+                    id = "passport_us_2x2",
+                    platform = Platform.PassportAndId,
+                    titleRes = R.string.export_profile_passport_us_2x2,
+                    width = 600,
+                    height = 600,
+                    quality = 95,
+                    resizeType = ResizeType.CenterCrop(upscaleToFitCanvas = true)
+                ),
+                documentJpgProfile(
+                    id = "id_pan_card_india",
+                    platform = Platform.PassportAndId,
+                    titleRes = R.string.export_profile_id_pan_card_india,
+                    width = 213,
+                    height = 213,
+                    quality = 90,
+                    resizeType = ResizeType.CenterCrop(upscaleToFitCanvas = true)
+                ),
+                documentJpgProfile(
+                    id = "id_exam_photo_standard",
+                    platform = Platform.PassportAndId,
+                    titleRes = R.string.export_profile_id_exam_photo_standard,
+                    width = 200,
+                    height = 230,
+                    quality = 90,
+                    resizeType = ResizeType.CenterCrop(upscaleToFitCanvas = true)
+                ),
+                documentJpgProfile(
+                    id = "signature_standard_digital",
+                    platform = Platform.SignatureAndDocument,
+                    titleRes = R.string.export_profile_signature_standard_digital,
+                    width = 300,
+                    height = 100,
+                    quality = 95,
+                    resizeType = ResizeType.Explicit
+                ),
+                documentJpgProfile(
+                    id = "signature_exam_portal",
+                    platform = Platform.SignatureAndDocument,
+                    titleRes = R.string.export_profile_signature_exam_portal,
+                    width = 140,
+                    height = 60,
+                    quality = 90,
+                    resizeType = ResizeType.Explicit
+                ),
+                documentJpgProfile(
+                    id = "signature_pan_application",
+                    platform = Platform.SignatureAndDocument,
+                    titleRes = R.string.export_profile_signature_pan_application,
+                    width = 400,
+                    height = 177,
+                    quality = 92,
+                    resizeType = ResizeType.Explicit
+                ),
+                fixedPngProfile(
+                    id = "document_stamp_square",
+                    platform = Platform.SignatureAndDocument,
+                    titleRes = R.string.export_profile_document_stamp_square,
+                    width = 200,
+                    height = 200
+                ),
                 webProfile(
                     id = "web_optimized",
                     titleRes = R.string.export_profile_web_optimized,
@@ -588,6 +660,33 @@ data class BuiltInImageExportProfile(
                     quality = Quality.Base(SOCIAL_QUALITY),
                     imageFormat = ImageFormat.Jpg,
                     resizeType = ResizeType.Flexible,
+                    imageScaleMode = ImageScaleMode.Lanczos3()
+                ),
+                preset = Preset.None,
+                keepExif = false
+            )
+        )
+
+        private fun documentJpgProfile(
+            id: String,
+            platform: Platform,
+            @StringRes titleRes: Int,
+            width: Int,
+            height: Int,
+            quality: Int,
+            resizeType: ResizeType
+        ) = BuiltInImageExportProfile(
+            id = id,
+            platform = platform,
+            titleRes = titleRes,
+            profile = ImageExportProfile(
+                name = id.toProfileName(),
+                imageInfo = ImageInfo(
+                    width = width,
+                    height = height,
+                    quality = Quality.Base(quality),
+                    imageFormat = ImageFormat.Jpg,
+                    resizeType = resizeType,
                     imageScaleMode = ImageScaleMode.Lanczos3()
                 ),
                 preset = Preset.None,

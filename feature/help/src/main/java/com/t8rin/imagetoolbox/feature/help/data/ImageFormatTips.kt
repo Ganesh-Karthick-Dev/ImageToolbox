@@ -376,19 +376,6 @@ internal fun imageFormatTips(category: HelpCategory): List<HelpTip> = listOf(
             R.string.help_tip_format_psd_step_3
         ),
         deepLink = Screen.FormatConversion()
-    ),
-    formatTip(
-        id = "format-djvu",
-        category = category,
-        title = R.string.help_tip_format_djvu_title,
-        subtitle = R.string.help_tip_format_djvu_subtitle,
-        description = R.string.help_tip_format_djvu_description,
-        steps = listOf(
-            R.string.help_tip_format_djvu_step_1,
-            R.string.help_tip_format_djvu_step_2,
-            R.string.help_tip_format_djvu_step_3
-        ),
-        deepLink = Screen.FormatConversion()
     )
 )
 

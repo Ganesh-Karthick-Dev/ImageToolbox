@@ -54,15 +54,16 @@ fun AuthorSettingItem(
         startIcon = Icons.Outlined.Forum,
         endContent = {
             Picture(
-                model = painterResource(id = R.drawable.avatar),
+                model = painterResource(id = R.drawable.ic_launcher_foreground),
                 modifier = Modifier
                     .padding(end = 8.dp)
                     .size(64.dp)
                     .container(
                         shape = MaterialStarShape,
+                        color = MaterialTheme.colorScheme.primaryContainer,
                         resultPadding = 0.dp
                     ),
-                contentDescription = null
+                contentDescription = stringResource(R.string.app_name)
             )
         },
         onClick = { showAuthorSheet = true }

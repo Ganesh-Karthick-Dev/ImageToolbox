@@ -53,6 +53,7 @@ import com.t8rin.imagetoolbox.core.resources.icons.Person
 import com.t8rin.imagetoolbox.core.ui.theme.mixedContainer
 import com.t8rin.imagetoolbox.core.ui.theme.onMixedContainer
 import com.t8rin.imagetoolbox.core.ui.utils.helper.AppToastHost
+import com.t8rin.imagetoolbox.core.ui.utils.helper.ContextUtils.isPermissionDeclared
 import com.t8rin.imagetoolbox.core.ui.utils.provider.LocalComponentActivity
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 import com.t8rin.imagetoolbox.core.utils.appContext
@@ -152,6 +153,9 @@ fun rememberContactPicker(
 
 @Composable
 fun ContactPickerButton(onPicked: (Contact) -> Unit) {
+    val context = LocalComponentActivity.current
+    if (!context.isPermissionDeclared(Manifest.permission.READ_CONTACTS)) return
+
     val contactPicker = rememberContactPicker(onSuccess = onPicked)
 
     EnhancedButton(

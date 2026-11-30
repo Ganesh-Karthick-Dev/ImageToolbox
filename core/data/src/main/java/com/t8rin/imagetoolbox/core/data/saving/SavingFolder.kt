@@ -104,7 +104,7 @@ internal data class SavingFolder private constructor(
                     val target = if (originalFilename != null) {
                         object : SaveTarget by saveTarget {
                             override val filename =
-                                "ImageToolbox_${Uuid.random()}.${saveTarget.extension}"
+                                "Pixelora_${Uuid.random()}.${saveTarget.extension}"
                         }
                     } else saveTarget
                     val documentFolder = saveTarget.originalDocumentFolder(context)
@@ -228,7 +228,7 @@ internal data class SavingFolder private constructor(
                 put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
                 put(
                     MediaStore.MediaColumns.RELATIVE_PATH,
-                    relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/ImageToolbox"
+                    relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/Pixelora"
                 )
             }
 
@@ -306,7 +306,7 @@ internal data class SavingFolder private constructor(
                 outputStream = contentResolver.openOutputStream(uri)
                     ?: return null,
                 fileUri = uri,
-                savingPath = relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/ImageToolbox"
+                savingPath = relativePath ?: "${Environment.DIRECTORY_DOCUMENTS}/Pixelora"
             )
         }
 
@@ -320,7 +320,7 @@ internal data class SavingFolder private constructor(
                 Environment.getExternalStoragePublicDirectory(
                     Environment.DIRECTORY_DOCUMENTS
                 ),
-                "ImageToolbox"
+                "Pixelora"
             )
         )
 
