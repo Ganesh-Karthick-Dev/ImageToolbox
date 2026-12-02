@@ -54,11 +54,11 @@ Defined in `app/build.gradle.kts` and `build-logic/convention/src/main/kotlin/co
 | Dependency (`libs.versions.toml`) | Module Usage | Underlying Upstream / License | Status & Required Action |
 |---|---|---|---|
 | `com.github.T8RIN.ImageToolboxLibs:djvu-coder` (`8.4.1`) | ~~`:core:data`~~ | Wraps **DjVuLibre** (**GPL-2.0**) | **REMEDIATED (Removed in Phase 8):** Removed from `gradle/libs.versions.toml`, `core/data/build.gradle.kts`, `ImageLoaderModule.kt`, and `ImageFormatTips.kt`. |
-| `com.github.T8RIN.ImageToolboxLibs:gmic` (`8.4.1`) | `:feature:filters` (80+ filters), `:feature:texture-generation` | Wraps **G'MIC** (**CeCILL-2.1**) | **OPEN BLOCKER (Strong Copyleft):** CeCILL-2.1 is GPL-compatible copyleft. Remove `toolbox-gmic`, G'MIC filter implementations, and G'MIC texture generators (or distribute full app source under CeCILL-2.1) before proprietary commercial release. |
-| `com.github.T8RIN.ImageToolboxLibs:raw-coder` (`8.4.1`) | `:core:data` | Wraps **LibRaw** (**LGPL-2.1 / CDDL-1.0**) | **CONDITIONAL BLOCKER (Weak Copyleft):** LGPL-2.1 requires dynamic linking (`libraw.so` relinking support) or CDDL-1.0 notice/source compliance. Audit upstream `T8RIN/ImageToolboxLibs` build config or remove before closed-source release. |
-| `me.zhanghai.android.libarchive:library` (`1.1.7`) | `:lib:archive` | Wraps `libarchive` (BSD) + optional codecs (LZMA/Zstd/LZO) | **REVIEW REQUIRED:** Core `libarchive` is BSD-2-Clause, but verify whether any GPL/LGPL codec (e.g. liblzo2) is compiled into the prebuilt `.aar` JNI binaries. |
-| `com.github.junrar:junrar` (`8.1.2`) | `:lib:archive` (`market` only) | **UnRAR License** | **REVIEW REQUIRED:** Allows commercial distribution of extraction functionality, provided code is not used to reverse-engineer RAR compression. Alternative: remove `junrar` (RAR is already disabled in `foss`). |
-| `com.github.T8RIN.ImageToolboxLibs:*` (`8.4.1`) | `:core:data`, `:feature:filters` | Wrapper repo (`T8RIN/ImageToolboxLibs`) | **AUDIT REQUIRED:** Confirm exact upstream license & bundled native libraries (`libheif`/`libde265`/`x265`, `ImageMagick`, etc.) for every retained module (`gpuimage`, `androidwm`, `gif-converter`, `apng`, `jp2decoder`, `qoi-coder`, `awebp`, `psd`, `fast-noise`, `histogram`, `advanced-crop`, `exif`, `jhlabs`, `tiff-coder`, `archive-brotli`, `fractal-engine`). |
+| `com.github.T8RIN.ImageToolboxLibs:gmic` (`8.4.1`) | ~~`:feature:filters`~~, ~~`:feature:texture-generation`~~ | Wraps **G'MIC** (**CeCILL-2.1**) | **REMEDIATED (Removed in Launch Prep):** Removed `toolbox-gmic` from `gradle/libs.versions.toml`, `feature/filters`, and `feature/texture-generation`. Deleted 166 G'MIC `*Filter.kt` implementations + `GMICFilterTransformation.kt`, rewrote `DisplacementFilter` in pure Kotlin bitmap sampling, and replaced G'MIC textures (`OrganicFibers`, `GmicReactionDiffusion`, `Truchet`) with pure Android Canvas/Bitmap generators. |
+| `com.github.T8RIN.ImageToolboxLibs:raw-coder` (`8.4.1`) | ~~`:core:data`~~, ~~`:feature:settings`~~ | Wraps **LibRaw** (**LGPL-2.1 / CDDL-1.0**) | **REMEDIATED (Removed in Launch Prep):** Removed `toolbox-rawCoder` from `gradle/libs.versions.toml`, `:core:data`, and `:feature:settings`; deleted `RawUtils.kt` and removed `RawDecoder` / `isRawUri` / `readRawInfo` hooks so zero LGPL/CDDL LibRaw binaries ship in Pixelora Studio. |
+| `me.zhanghai.android.libarchive:library` (`1.1.7`) | `:lib:archive` | Apache-2.0 JNI wrapper + `libarchive` (**BSD-2-Clause**) | **RETAINED (Verify Native Binary Config):** Wrapper & `libarchive` core are Apache-2.0 / BSD-2-Clause; transitive `commons-compress` (Apache-2.0) and `xz` (0BSD/Public Domain) are permissive. Note: local host has no Gradle cache/JDK to inspect the downloaded `.aar` native `.so` symbol table directly — verify in CI/local APK analyzer that no GPL/LZO optional codec is linked, or strip unused codecs if needed. |
+| `com.github.junrar:junrar` (`8.1.2`) | ~~`:lib:archive` (`market` only)~~ | **UnRAR License** | **REMEDIATED (Removed in Launch Prep):** Removed `junrar` from `gradle/libs.versions.toml`, `lib/archive/build.gradle.kts`, and `market` `RarEngine.kt` (now delegates to `libarchive` like `foss`). |
+| `com.github.T8RIN.ImageToolboxLibs:*` (`8.4.1`) | `:core:data`, `:feature:filters` | Wrapper repo (`T8RIN/ImageToolboxLibs`) | **AUDIT REQUIRED ON BINARY DOWNLOAD:** Confirm transitive native codecs bundled inside retained `ImageToolboxLibs:*` `.aar` artifacts (`gpuimage`, `androidwm`, `gif-converter`, `apng`, `jp2decoder`, `qoi-coder`, `awebp`, `psd`, `fast-noise`, `histogram`, `advanced-crop`, `exif`, `jhlabs`, `tiff-coder`, `archive-brotli`, `fractal-engine`) once resolved by Gradle in CI (e.g., check if `libheif`/`x265` or LGPL codecs are statically/dynamically linked). |
 
 ### 3.2 Bundled Fonts (`core/resources/src/main/res/font/`)
 
@@ -99,8 +99,8 @@ Every bundled `.ttf` file's embedded OpenType `name` table (Name IDs `0` Copyrig
 | `lib/opencv-tools/src/main/assets/face_detection_yunet_2026may.onnx` | Face detection (OpenCV YuNet) | **MIT** (OpenCV Zoo) — Commercial-safe. |
 | `core/resources/src/main/assets/lottie/**` & `svg/**` | Animated/vector emoji assets | **Apache 2.0 / CC-BY 4.0** (Google Noto Emoji / Animated Noto Emoji) — Retain attribution in `NOTICE`. |
 | `core/resources/src/main/res/raw/image_toolbox_universal_bold.gz` | Compressed font/glyph pack | Derived from Google/open font pack; verify source glyph licenses before enabling in commercial release. |
-| `core/resources/src/main/res/drawable/filter_preview_source*.webp`, `lookup*.webp` | Filter preview images and 3D LUT textures | Verify photography/LUT origin in upstream repo or replace `filter_preview_source*.webp` with Pixelora-owned photography before store release. |
-| `core/resources/src/main/res/drawable/avatar.webp` | Upstream developer personal photo | **Replaced in UI** — no longer displayed in Pixelora Studio Settings (`AuthorSettingItem` uses Pixelora Studio emblem). |
+| `core/resources/src/main/res/drawable/filter_preview_source*.webp` | Filter preview charts | **REMEDIATED (Launch Prep):** Replaced all 3 files with first-party Pixelora Studio synthetic tonal/color/contrast test charts generated in Python (`PIL`). Remaining `lookup*.webp` HALD LUT tables are pixel color-map lookup arrays. |
+| `core/resources/src/main/res/drawable/avatar.webp` | Settings / contributor avatar | **REMEDIATED (Launch Prep):** Replaced file with first-party Pixelora Studio hexagonal prism emblem (`256 × 256` WebP). |
 | `feature/code-preview/src/main/assets/code-preview/**` | Highlight.js / Base16 CSS themes | **BSD-3-Clause / MIT** — Commercial-safe with notice. |
 | `lib/collages/src/main/assets/collages/layouts.xz` | Collage frame layout definitions | Apache 2.0 (upstream ImageToolbox). |
 | `lib/colors/src/main/assets/color_names.json` | Color name dictionary | Verify source (color-names / Wikipedia list); MIT/CC0. |
@@ -113,18 +113,22 @@ Every bundled `.ttf` file's embedded OpenType `name` table (Name IDs `0` Copyrig
    - Previously enabled by default in `SettingsState.Default` (`allowCollectCrashlytics = true`, `allowCollectAnalytics = true`).
    - **Remediated in Phases 3 & 8:** Both flags default to `false` in `SettingsState.Default` and `AndroidManifest.xml`. All fake/upstream `google-services.json` files have been **removed**, `google-services.json` is gitignored, `ImageToolboxApplicationPlugin.kt` applies Google Services / Crashlytics plugins only when a real local `google-services.json` is present, and `AnalyticsManagerImpl.kt` guards calls with `runCatching`.
 2. **Remote Resource & Model Downloads (`Constants.kt`):**
-   - `RES_HOST` (`T8RIN/ImageToolboxRemoteResources`), `HF_BASE_URL` (`huggingface.co/T8RIN/imagetoolbox-models`), `EMOJI_KITCHEN_HOME_URL` (`huggingface.co/datasets/T8RIN/emoji-kitchen`), and `APP_CHANGELOG` (GitHub releases atom feed).
-   - **Commercial Risk:** Relying on an upstream personal GitHub/Hugging Face repo for paid app customers creates availability and branding risks. Self-host Pixelora-verified assets/models or disable unverified remote feeds before commercial launch.
+   - **REMEDIATED (Launch Prep):** `RES_HOST`, `LENS_PROFILES_LINK`, `RES_BASE_URL`, `HF_BASE_URL`, and `EMOJI_KITCHEN_HOME_URL` are cleared (`""`) in `Constants.kt`.
+   - `InitNeuralTool.kt`, `AndroidRemoteResourcesStore.kt`, `AndroidFontLibrary.kt`, `NeuralModel.kt`, `AutoEraseBackgroundCardState.kt`, `RecognitionEngineSelector.kt`, `EmojiKitchenSetup.kt`, `EmojiKitchenCollectionInfoCard.kt`, and `LensProfilesLinkItem.kt` disable remote downloads from `T8RIN` HuggingFace/GitHub repos in this release.
+   - Background removal defaults exclusively to bundled **Apache-2.0 `u2netp.onnx`** (`foss`), excluding downloadable **CC-BY-NC-4.0 `RMBG`** and **AGPL-3.0 `YOLO`**.
+   - OCR defaults exclusively to **Apache-2.0 Tesseract** (official `github.com/tesseract-ocr/tessdata*` on-demand language packs), hiding unverified PaddleOCR downloads.
 3. **In-App Update Checker:**
-   - `showUpdateDialogOnStartup` and `allowBetas` are now disabled (`false`) by default in `SettingsState.Default` for Google Play compliance (Google Play policy prohibits sideloading self-update APKs from GitHub).
+   - `showUpdateDialogOnStartup` and `allowBetas` are disabled (`false`) by default in `SettingsState.Default` for Google Play compliance.
 
 ---
 
-## 5. Summary of Actions (Completed vs Remaining Blockers)
+## 5. Summary of Actions (Completed vs Remaining Verification)
 
-1. ~~Remove `djvu-coder` (GPL-2.0)~~ — **Completed in Phase 8.**
-2. ~~Audit and remove non-commercial / unlicensed / trademarked / CC BY-SA bundled fonts~~ — **Completed in Phase 8** (11 fonts deleted after embedded TTF `name` table inspection; 18 OFL-1.1 / DejaVu fonts retained).
-3. ~~Remove fake `google-services.json` files and decouple FOSS builds~~ — **Completed in Phase 8.**
-4. **OPEN BLOCKER — `gmic` (CeCILL-2.1):** Remove or replace `toolbox-gmic` in `:feature:filters` and `:feature:texture-generation` before proprietary closed-source commercial launch.
-5. **OPEN BLOCKER — Native Wrapper Verification:** Confirm licenses of `raw-coder` (LGPL-2.1/CDDL), `libarchive` native codecs, `junrar`, and remaining `ImageToolboxLibs:*` sub-libraries.
-6. **OPEN BLOCKER — Sample Photos & Remote AI Models:** Replace `filter_preview_source*.webp` with Pixelora-owned photography and self-host/verify upstream HuggingFace ONNX model licenses (`HF_BASE_URL`) before launch.
+1. ~~Remove `djvu-coder` (GPL-2.0)~~ — **Completed (Phase 8).**
+2. ~~Remove `gmic` (CeCILL-2.1)~~ — **Completed (Launch Prep).**
+3. ~~Remove `raw-coder` (LibRaw LGPL-2.1/CDDL-1.0) & `junrar` (UnRAR)~~ — **Completed (Launch Prep).**
+4. ~~Audit and remove non-commercial / unlicensed / trademarked / CC BY-SA bundled fonts~~ — **Completed (Phase 8)** (11 fonts deleted; 18 OFL-1.1 / Bitstream Vera fonts retained).
+5. ~~Replace `avatar.webp` and `filter_preview_source*.webp` with first-party assets~~ — **Completed (Launch Prep).**
+6. ~~Disable unverified remote HuggingFace AI / PaddleOCR / RemoteResources downloads~~ — **Completed (Launch Prep).**
+7. ~~Remove fake `google-services.json` files and select `foss` for first Play release~~ — **Completed (Phase 8 & Launch Prep).**
+8. **CI BINARY CHECK REQUIRED:** Because this local host has no Gradle cache/JDK/Android SDK, inspect the resolved `AboutLibraries` output and `.so`/`.aar` native binary licenses (`libarchive` & `ImageToolboxLibs:*`) once the CI workflow downloads Maven/JitPack dependencies.

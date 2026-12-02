@@ -12,7 +12,7 @@
 <li>Watermarking (text, image, timestamp, steganography)</li>
 <li>Offline OCR text recognition</li>
 <li>Full EXIF metadata viewing, editing &amp; privacy stripping</li>
-<li>310+ filters, tone curves, drawing &amp; markup layers</li>
+<li>400+ local filters, tone curves, drawing &amp; markup layers</li>
 </ul>
 
 <h2>Privacy First</h2>

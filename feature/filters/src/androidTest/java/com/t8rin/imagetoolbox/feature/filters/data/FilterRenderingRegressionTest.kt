@@ -29,10 +29,7 @@ import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.FadeSide
 import com.t8rin.imagetoolbox.core.filters.domain.model.enums.SpotHealMode
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiCinematicDreamFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiDreamPaintingFilter
 import com.t8rin.imagetoolbox.core.filters.presentation.model.UiEqualizeHistogramPixelationFilter
-import com.t8rin.imagetoolbox.core.filters.presentation.model.UiMightyDetailsFilter
 import com.t8rin.imagetoolbox.feature.filters.data.model.SideFadeFilter
 import com.t8rin.imagetoolbox.feature.filters.data.model.TornEdgeFilter
 import com.t8rin.imagetoolbox.feature.filters.data.model.filterCacheKey
@@ -68,22 +65,6 @@ class FilterRenderingRegressionTest {
     @Test
     fun histogramGridLargerThanImageStillRenders() = runBlocking {
         assertRenders(UiEqualizeHistogramPixelationFilter(), 33, 31, expectChanges = false)
-    }
-
-    @Test
-    fun gmicRecipesThatDependOnSmoothStillRender() = runBlocking {
-        val filters =
-            listOf(UiCinematicDreamFilter(), UiDreamPaintingFilter(), UiMightyDetailsFilter())
-        filters.forEach { assertRenders(it, 97, 83) }
-    }
-
-    @Test
-    fun mightyDetailsCommandStillRendersInGmicEditor() = runBlocking {
-        val filter = object : Filter.RawGmic {
-            override val value = FilterValues.rawGmic("fx_mighty_details 25,1,25,1,12")
-            override var auxiliaryImages: List<ImageModel> = emptyList()
-        }
-        assertRenders(filter, 97, 83)
     }
 
     @Test

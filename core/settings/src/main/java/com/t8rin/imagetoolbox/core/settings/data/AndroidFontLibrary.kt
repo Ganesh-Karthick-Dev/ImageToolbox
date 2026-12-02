@@ -76,6 +76,7 @@ internal class AndroidFontLibrary @Inject constructor(
     }
 
     override fun download(force: Boolean) {
+        if (HF_BASE_URL.isBlank()) return
         if (progress.value != null || (!force && fonts.value.isNotEmpty())) return
         _progress.value = DownloadProgress(0f, 0L)
         downloadJob = scope.launch {

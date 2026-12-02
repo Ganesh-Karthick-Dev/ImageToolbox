@@ -188,33 +188,27 @@ class FilterRegistryTest {
     }
 
     @Test
-    fun readsOldTextAndFloatArrayAndWritesTypedValues() {
+    fun readsFloatArrayAndTypedValues() {
         val prefix = "^^.core.filters.presentation.model"
-        val saved = "$prefix.UiRawGmicFilter:String:ZngsMSsyOlxc," +
-                "$prefix.UiColorMatrix3x3Filter:FloatArray:0.2\$0.1\$0.0\$0.0\$1.0\$0.0\$0.0\$0.0\$1.0"
+        val saved = "$prefix.UiColorMatrix3x3Filter:FloatArray:0.2\$0.1\$0.0\$0.0\$1.0\$0.0\$0.0\$0.0\$1.0"
         val filters = saved.toFiltersList(includeValue = true)
-        val gmic = (filters[0] as Filter.RawGmic).value
-        val matrix = (filters[1] as Filter.ColorMatrix3x3).value
-        assertEquals("fx,1+2:\\\\", gmic.command)
+        val matrix = (filters[0] as Filter.ColorMatrix3x3).value
         assertArrayEquals(floatArrayOf(0.2f, 0.1f, 0f, 0f, 1f, 0f, 0f, 0f, 1f), matrix.matrix, 0f)
         assertRoundTrip(filters)
     }
 
     @Test
-    fun restoresOldEnumColorAndGmicFieldsWithTheirTypes() {
+    fun restoresOldEnumAndColorFieldsWithTheirTypes() {
         val prefix = "^^.core.filters.presentation.model"
         val saved = "$prefix.UiMotionBlurFilter:Triple{Int\$Float\$BlurEdgeMode}:12\$45.0\$Clamp," +
-                "$prefix.UiColorMaskFilter:FilterValueWrapper{ColorModel}:2131899478," +
-                "$prefix.UiIsophotesFilter:GmicFilterParams:MTI=\$NS41\$VHJhbnNwYXJlbnQ="
+                "$prefix.UiColorMaskFilter:FilterValueWrapper{ColorModel}:2131899478"
         val filters = saved.toFiltersList(true)
         val motion = (filters[0] as Filter.MotionBlur).value
         val mask = (filters[1] as Filter.ColorMask).value
-        val gmic = (filters[2] as Filter.Isophotes).value
         assertEquals(12, motion.kernelSize)
         assertEquals(45f, motion.angle)
         assertEquals(BlurEdgeMode.Clamp, motion.edgeMode)
         assertEquals(2131899478, mask.color.colorInt)
-        assertEquals(listOf("12", "5.5", "Transparent"), gmic.settings.values)
         assertRoundTrip(filters)
     }
 

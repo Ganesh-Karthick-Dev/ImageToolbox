@@ -40,7 +40,6 @@ import com.t8rin.imagetoolbox.core.domain.model.sizeTo
 import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
 import com.t8rin.imagetoolbox.core.utils.imageSize
 import com.t8rin.imagetoolbox.core.utils.makeLog
-import com.t8rin.raw_coder.readRawInfo
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -168,10 +167,6 @@ internal class AndroidImageTransformer @Inject constructor(
 
     private suspend fun resolveOriginalSize(uri: String): IntegerSize? {
         val parsedUri = uri.toUri()
-        val rawInfo = context.readRawInfo(parsedUri)
-        if (rawInfo != null) {
-            return rawInfo.orientedWidth sizeTo rawInfo.orientedHeight
-        }
 
         return parsedUri.imageSize() ?: imageLoader.execute(
             ImageRequest.Builder(context)

@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.t8rin.imagetoolbox.core.domain.HF_BASE_URL
 import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButtonGroup
 import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
@@ -33,6 +34,8 @@ fun RecognitionEngineSelector(
     value: RecognitionEngine,
     onValueChange: (RecognitionEngine) -> Unit
 ) {
+    if (HF_BASE_URL.isBlank()) return
+
     EnhancedButtonGroup(
         modifier = Modifier
             .fillMaxWidth()

@@ -48,13 +48,10 @@ import com.t8rin.imagetoolbox.core.data.coil.PdfDecoder
 import com.t8rin.imagetoolbox.core.data.coil.SvgDecoderCompat
 import com.t8rin.imagetoolbox.core.data.coil.TimeMeasureInterceptor
 import com.t8rin.imagetoolbox.core.data.coil.VVCDecoder
-import com.t8rin.imagetoolbox.core.data.coil.rawDecodeOptions
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.core.resources.BuildConfig
-import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.psd.coil.PsdDecoder
 import com.t8rin.qoi_coder.coil.QoiDecoder
-import com.t8rin.raw_coder.coil.RawDecoder
 import com.t8rin.tiff_coder.coil.TiffDecoder
 import dagger.Module
 import dagger.Provides
@@ -107,8 +104,7 @@ internal object ImageLoaderModule {
     @Provides
     @Singleton
     fun provideComponentRegistry(
-        client: HttpClient,
-        settingsProvider: SettingsProvider
+        client: HttpClient
     ): ComponentRegistry = ComponentRegistry.Builder()
         .apply {
             add(OriginalUriMapper)
@@ -117,11 +113,6 @@ internal object ImageLoaderModule {
                     httpClient = client,
                     concurrentRequestStrategy = DeDupeConcurrentRequestStrategy()
                 )
-            )
-            add(
-                RawDecoder.Factory {
-                    settingsProvider.settingsState.value.rawDecodeOptions()
-                }
             )
             add(TiffDecoder.Factory())
             add(AnimatedPngDecoderFactory)

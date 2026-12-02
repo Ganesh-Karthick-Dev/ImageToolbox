@@ -24,6 +24,10 @@ import com.t8rin.neural_tools.NeuralTool
 internal fun ImageToolboxApplication.initNeuralTool() = NeuralTool.init(
     context = this,
     downloader = { url, destinationPath, onProgress ->
+        if (HF_BASE_URL.isBlank() || url.isBlank() || !url.startsWith("https://")) {
+            throw IllegalStateException("Remote AI model downloads are disabled in this release")
+        }
+
         var failure: Throwable? = null
 
         downloadManager.download(

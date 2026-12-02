@@ -31,5 +31,4 @@ dependencies {
     implementation(libs.toolbox.gpuimage)
     implementation(libs.toolbox.fastNoise)
     implementation(libs.toolbox.jhlabs)
-    implementation(libs.toolbox.gmic)
 }

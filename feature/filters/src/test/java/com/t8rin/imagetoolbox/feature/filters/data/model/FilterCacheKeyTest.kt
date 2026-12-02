@@ -17,12 +17,14 @@
 
 package com.t8rin.imagetoolbox.feature.filters.data.model
 
+import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.core.domain.model.ImageModel
 import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.model.FileModel
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.imagetoolbox.core.filters.domain.model.FilterValues
 import com.t8rin.imagetoolbox.core.filters.domain.model.shader.ShaderValue
+import com.t8rin.imagetoolbox.feature.filters.data.transformation.FilterTransformation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
@@ -44,7 +46,12 @@ class FilterCacheKeyTest {
 
     @Test
     fun auxiliaryImagesAffectKeysByContentAndOrder() {
-        val filter = RawGmicFilter(FilterValues.rawGmic("command"))
+        val filter = object : FilterTransformation, Filter.RawGmic {
+            override val value = FilterValues.rawGmic("command")
+            override var auxiliaryImages: List<ImageModel> = emptyList()
+            override val cacheKeyExtra: List<ImageModel> get() = auxiliaryImages
+            override suspend fun transform(input: Bitmap, size: IntegerSize): Bitmap = input
+        }
         val initial = filter.cacheKey
         filter.auxiliaryImages = listOf(ImageModel(byteArrayOf(1, 2, 3)))
         val first = filter.cacheKey

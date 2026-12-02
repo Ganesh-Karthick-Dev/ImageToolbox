@@ -25,6 +25,5 @@ dependencies {
     api(libs.libarchive.android)
     implementation(libs.toolbox.archiveBrotli)
     implementation(libs.commons.compress)
-    "marketImplementation"(libs.junrar)
     implementation(libs.xz)
 }

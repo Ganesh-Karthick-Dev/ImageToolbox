@@ -47,7 +47,6 @@ import com.t8rin.imagetoolbox.core.resources.R
 import com.t8rin.imagetoolbox.core.settings.domain.SettingsProvider
 import com.t8rin.imagetoolbox.core.utils.extension
 import com.t8rin.imagetoolbox.core.utils.makeLog
-import com.t8rin.raw_coder.isRawUri
 import dagger.Lazy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ensureActive
@@ -237,10 +236,6 @@ internal class AndroidImageGetter @Inject constructor(
     ): Bitmap? = withContext(defaultDispatcher) {
         if ((size == null || !addSizeToRequest) && data is Bitmap) return@withContext data
 
-        val rawDevelopSettingsCacheKey = data.toUriOrNull()
-            ?.takeIf { uri -> runCatching { context.isRawUri(uri) }.getOrDefault(false) }
-            ?.let { settingsState.rawDevelopSettings.hashCode().toString() }
-
         val request = ImageRequest
             .Builder(context)
             .data(data)
@@ -250,10 +245,6 @@ internal class AndroidImageGetter @Inject constructor(
                 transformations.map(Transformation<Bitmap>::toCoil)
             )
             .apply {
-                memoryCacheKeyExtra(
-                    key = "rawDevelopSettings",
-                    value = rawDevelopSettingsCacheKey
-                )
                 if (size == null) memoryCachePolicy(CachePolicy.DISABLED)
                 if (addSizeToRequest) {
                     size(

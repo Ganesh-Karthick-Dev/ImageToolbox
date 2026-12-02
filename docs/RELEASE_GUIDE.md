@@ -20,7 +20,7 @@ keytool -genkeypair -v \
   -validity 10000
 ```
 
-Keep a secure offline backup of `pixelora-upload.jks` and enable **Play App Signing** in Google Play Console.
+Keep at least two offline backups of `pixelora-upload.jks` and credentials (e.g., encrypted password manager + offline hardware backup). Enable **Play App Signing** in Google Play Console: Google Play stores the app-signing key and uses your keystore strictly as an **upload key** (so if an upload key is ever lost, you can request an upload key reset in Play Console without losing your app or existing users).
 
 ---
 
@@ -44,6 +44,15 @@ storePassword=your-store-password
 keyAlias=pixelora_upload
 keyPassword=your-key-password
 ```
+
+### Option C: GitHub Actions CI ([`.github/workflows/android_foss.yml`](../.github/workflows/android_foss.yml))
+When building in GitHub Actions without a local Android SDK, configure these repository secrets in **GitHub -> Settings -> Secrets and variables -> Actions**:
+- `PIXELORA_KEYSTORE_BASE64`: Base64-encoded contents of `pixelora-upload.jks` (`base64 -w 0 pixelora-upload.jks`)
+- `PIXELORA_KEYSTORE_PASSWORD`
+- `PIXELORA_KEY_ALIAS`
+- `PIXELORA_KEY_PASSWORD`
+
+If those secrets are unset, CI builds unsigned release AAB/APK artifacts for build verification.
 
 ---
 
@@ -89,7 +98,7 @@ Output directory: `app/build/outputs/bundle/<flavor>Release/`
 ---
 
 ## 6. Pre-Release Environment & Branding Verification
-Before generating the final store AAB:
+Before generating the final Google Play release AAB (`./gradlew :app:bundleFossRelease`):
 1. Update `PUBLISHER_WEBSITE`, `SUPPORT_EMAIL`, and `PRIVACY_POLICY_URL` in [`Constants.kt`](../core/domain/src/main/kotlin/com/t8rin/imagetoolbox/core/domain/Constants.kt).
-2. If releasing the `market` flavor, replace the placeholder `app/src/market/*/google-services.json` files with your own Firebase project configuration.
-3. Verify APK/AAB signature with `apksigner verify` or `jarsigner -verify`.
+2. Confirm `foss` is selected for the commercial paid release (zero GMS/Firebase/Ad SDKs). Do **not** add fake `google-services.json` files.
+3. Verify the signed AAB/APK signature with `apksigner verify` or `jarsigner -verify -verbose -certs` and record its SHA-256 checksum.

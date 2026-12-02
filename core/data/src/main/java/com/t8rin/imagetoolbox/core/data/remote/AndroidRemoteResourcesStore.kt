@@ -80,6 +80,8 @@ internal class AndroidRemoteResourcesStore @Inject constructor(
         val savingDir = getSavingDir(name)
         val availableResources = savingDir.toRemoteResources(name)
 
+        if (RES_BASE_URL.isBlank()) return@withContext availableResources
+
         runSuspendCatching {
             val url = getResourcesLink(name)
             var downloadFailure: Throwable? = null

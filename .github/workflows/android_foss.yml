@@ -1,11 +1,13 @@
-name: Android CI FOSS
+name: Pixelora Studio FOSS CI
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/pixelora-white-label
 
 jobs:
-  build:
-
+  build_and_test:
     runs-on: ubuntu-24.04
 
     steps:
@@ -14,51 +16,85 @@ jobs:
         with:
           swap-size-gb: 10
 
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: set up JDK 21
-        uses: actions/setup-java@v6
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
-          java-package: 'jdk'
           cache: gradle
 
-      - name: Set up Keystore
+      - name: Set up Android SDK & Accept Licenses
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 37 platform and build-tools
         run: |
-          sudo apt update -y || true
-          sudo apt install -y --no-install-recommends coreutils
-          mkdir -p $RUNNER_TEMP/keystores
-          echo "${{ secrets.SIGNING_KEY }}" | base64 --decode > $RUNNER_TEMP/keystores/keystore.jks
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" || sdkmanager "platforms;android-37" "build-tools;35.0.0"
 
-      - name: Build FOSS APKs
-        run: bash ./gradlew assembleFossRelease
-
-      - name: Sign FOSS APKs
+      - name: Configure Release Signing (when CI secrets provided)
+        env:
+          KEYSTORE_B64: ${{ secrets.PIXELORA_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.PIXELORA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PIXELORA_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.PIXELORA_KEY_PASSWORD }}
         run: |
-          ANDROID_SDK_PATH=$ANDROID_HOME/build-tools/35.0.0/apksigner
-          for apk in app/build/outputs/apk/foss/release/*-release*.apk; do
-            filename=${apk##*/}
-            filename=${filename//-release/}
-            filename=${filename//-unsigned/}
-            filename=${filename//-signed/}
-            filename=${filename//-market/}
-            "$ANDROID_SDK_PATH" sign \
-              --ks "$RUNNER_TEMP/keystores/keystore.jks" \
-              --ks-key-alias ${{ secrets.ALIAS }} \
-              --ks-pass pass:${{ secrets.KEY_STORE_PASS }} \
-              --key-pass pass:${{ secrets.KEY_STORE_PASS }} \
-              --v4-signing-enabled false \
-              --out "${apk%/*}/$filename" \
-              "$apk"
-            rm "$apk"
-          done
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/pixelora-release.jks"
+            {
+              echo "PIXELORA_KEYSTORE_PATH=$RUNNER_TEMP/pixelora-release.jks"
+              echo "PIXELORA_KEYSTORE_PASSWORD=$STORE_PASS"
+              echo "PIXELORA_KEY_ALIAS=$KEY_ALIAS"
+              echo "PIXELORA_KEY_PASSWORD=$KEY_PASS"
+            } >> "$GITHUB_ENV"
+            echo "Configured signed release build from GitHub secrets."
+          else
+            echo "No PIXELORA_KEYSTORE_BASE64 secrets configured; release AAB/APK will be built unsigned."
+          fi
 
-      - name: Upload FOSS APKs
-        uses: actions/upload-artifact@v7
+      - name: Run Unit Tests
+        run: bash ./gradlew :core:domain:testFossDebugUnitTest :core:settings:testFossDebugUnitTest :core:data:testFossDebugUnitTest :feature:settings:testFossDebugUnitTest --no-daemon
+
+      - name: Build FOSS Debug APK
+        run: bash ./gradlew :app:assembleFossDebug --no-daemon
+
+      - name: Build FOSS Release APK
+        run: bash ./gradlew :app:assembleFossRelease --no-daemon
+
+      - name: Build FOSS Release AAB
+        run: bash ./gradlew :app:bundleFossRelease --no-daemon
+
+      - name: Generate SHA-256 Checksums
+        run: |
+          mkdir -p ci-artifacts
+          find app/build/outputs/bundle/fossRelease -type f -name "*.aab" -exec cp {} ci-artifacts/ \;
+          find app/build/outputs/apk/foss/release -type f -name "*.apk" -exec cp {} ci-artifacts/ \;
+          find app/build/outputs/apk/foss/debug -type f -name "*.apk" -exec cp {} ci-artifacts/ \;
+          (cd ci-artifacts && sha256sum * > SHA256SUMS.txt)
+          cat ci-artifacts/SHA256SUMS.txt
+
+      - name: Upload FOSS Release AAB
+        uses: actions/upload-artifact@v4
         with:
-          name: Signed FOSS APKs
+          name: pixelora-studio-foss-aab
+          path: app/build/outputs/bundle/fossRelease/*.aab
+
+      - name: Upload FOSS Release APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelora-studio-foss-release-apks
           path: app/build/outputs/apk/foss/release/*.apk
 
-      - name: Delete FOSS APKs
-        run: rm -rf app/build/outputs/apk/foss
+      - name: Upload FOSS Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelora-studio-foss-debug-apks
+          path: app/build/outputs/apk/foss/debug/*.apk
+
+      - name: Upload SHA-256 Checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelora-studio-sha256sums
+          path: ci-artifacts/SHA256SUMS.txt

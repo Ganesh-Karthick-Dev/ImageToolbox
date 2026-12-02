@@ -117,7 +117,9 @@ internal fun EmojiKitchenSetup(
             ) {
                 EnhancedIconButton(
                     onClick = {
-                        uriHandler.openUri(EMOJI_KITCHEN_HOME_URL)
+                        if (EMOJI_KITCHEN_HOME_URL.isNotBlank()) {
+                            uriHandler.openUri(EMOJI_KITCHEN_HOME_URL)
+                        }
                     },
                     modifier = Modifier.size(52.dp),
                     shape = ShapeDefaults.topStart,

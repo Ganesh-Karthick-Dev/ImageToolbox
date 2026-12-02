@@ -51,7 +51,6 @@ dependencies {
 
     implementation(libs.toolbox.gifConverter)
     implementation(libs.toolbox.exif)
-    implementation(libs.toolbox.rawCoder)
     implementation(libs.toolbox.tiffCoder)
     implementation(libs.toolbox.qoiCoder)
     implementation(libs.toolbox.jp2decoder)

@@ -1391,7 +1391,7 @@ data class NeuralModel(
                     speed = Speed.Normal(1.260f),
                     checksum = "ef451889f4744d3d5ab47b82c16b7ffe3f15d2233c7aa77dfd4773fd8221b508"
                 )
-            ).sortedBy { it.type?.ordinal }
+            ).filter { HF_BASE_URL.isNotBlank() }.sortedBy { it.type?.ordinal }
         }
 
         fun find(name: String?): NeuralModel? = entries.find { model ->

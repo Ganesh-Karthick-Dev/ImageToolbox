@@ -51,12 +51,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.modifier.ShapeDefaults
 import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRow
 import com.t8rin.imagetoolbox.core.ui.widget.text.AutoSizeText
 import com.t8rin.imagetoolbox.core.ui.widget.text.TitleItem
-import com.t8rin.imagetoolbox.core.utils.appContext
-import com.t8rin.raw_coder.isRawUri
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 @Composable
 fun RawDevelopSettingsCard(
@@ -70,10 +66,8 @@ fun RawDevelopSettingsCard(
     var previousRawDevelopSettings by remember { mutableStateOf(rawDevelopSettings) }
 
     LaunchedEffect(uri) {
-        isRaw = withContext(Dispatchers.IO) {
-            uri?.takeUnless { it == Uri.EMPTY }?.let(appContext::isRawUri) == true
-        }
-        if (!isRaw) showSheet = false
+        isRaw = false
+        showSheet = false
     }
 
     LaunchedEffect(rawDevelopSettings) {

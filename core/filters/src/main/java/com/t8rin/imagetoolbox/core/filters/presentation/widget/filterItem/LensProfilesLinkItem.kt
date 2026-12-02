@@ -38,6 +38,8 @@ import com.t8rin.imagetoolbox.core.ui.widget.enhanced.EnhancedButton
 
 @Composable
 internal fun LensProfilesLinkItem(previewOnly: Boolean) {
+    if (LENS_PROFILES_LINK.isBlank()) return
+
     val linkHandler = LocalUriHandler.current
 
     EnhancedButton(

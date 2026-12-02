@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.t8rin.imagetoolbox.core.domain.HF_BASE_URL
 import com.t8rin.imagetoolbox.core.domain.utils.Flavor
 import com.t8rin.imagetoolbox.core.domain.utils.ListUtils.toggle
 import com.t8rin.imagetoolbox.core.domain.utils.throttleLatest
@@ -42,8 +43,12 @@ import kotlinx.coroutines.withContext
 class AutoEraseBackgroundCardState internal constructor(
     private val scope: CoroutineScope
 ) {
-    val models: List<BgModelType> = BgModelType.entries.let {
-        if (Flavor.isFoss()) it.toggle(BgModelType.MlKit) else it
+    val models: List<BgModelType> = if (HF_BASE_URL.isBlank()) {
+        if (Flavor.isFoss()) listOf(BgModelType.U2NetP) else listOf(BgModelType.MlKit, BgModelType.U2NetP)
+    } else {
+        BgModelType.entries.let {
+            if (Flavor.isFoss()) it.toggle(BgModelType.MlKit) else it
+        }
     }
 
     private val _selectedModel = mutableStateOf(BgModelType.Default)

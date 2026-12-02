@@ -68,3 +68,13 @@ All source modifications performed on branch `feature/pixelora-white-label` whil
 - Removed GPL-2.0 `toolbox-djvuCoder` from `gradle/libs.versions.toml`, `core/data/build.gradle.kts`, `ImageLoaderModule.kt`, and `ImageFormatTips.kt`.
 - Deleted 11 non-commercial / unlicensed / trademarked / CC BY-SA 3.0 fonts from `core/resources/src/main/res/font/`, `FontTypeMappings.kt`, and `UiFontFamily.kt`, with legacy ordinals mapped safely to `DomainFontFamily.System` in `DomainFontFamily.kt`.
 - Hardened `app/src/main/AndroidManifest.xml`: removed `MANAGE_EXTERNAL_STORAGE`, `READ_CONTACTS` (`ContactPickerButton` guarded with `isPermissionDeclared`), `FOREGROUND_SERVICE_MEDIA_PROJECTION`, and `PROJECT_MEDIA`; capped `READ_EXTERNAL_STORAGE` (`maxSdkVersion="32"`) and `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="29"`); set `android:usesCleartextTraffic="false"`.
+
+---
+
+## 7. Final Fast-Track Launch Prep (Remaining Blockers Removed)
+- Removed CeCILL-2.1 `toolbox-gmic` from `gradle/libs.versions.toml`, `feature/filters`, and `feature/texture-generation`; deleted 166 G'MIC `*Filter.kt` files + `GMICFilterTransformation.kt`; implemented pure Kotlin `DisplacementFilter` and procedural Kotlin replacements for `OrganicFibers`, `GmicReactionDiffusion`, and `Truchet` textures.
+- Removed LGPL-2.1/CDDL-1.0 `toolbox-rawCoder` from `gradle/libs.versions.toml`, `core/data`, `feature/settings`, `ImageLoaderModule`, `AndroidImageGetter`, `AndroidImageTransformer`, and `RawDevelopSettingsCard`; deleted `RawUtils.kt`.
+- Removed UnRAR `junrar` from `gradle/libs.versions.toml`, `lib/archive/build.gradle.kts`, and `lib/archive/src/market/.../RarEngine.kt` (delegates to BSD `libarchive`).
+- Replaced `avatar.webp` and `filter_preview_source*.webp` with Pixelora Studio first-party assets, and generated `fastlane/metadata/android/en-US/images/` (`icon.png`, `featureGraphic.png`, 4 `phoneScreenshots/*.png`, `changelogs/`).
+- Cleared remote HuggingFace/GitHub endpoints (`RES_HOST`, `LENS_PROFILES_LINK`, `RES_BASE_URL`, `HF_BASE_URL`, `EMOJI_KITCHEN_HOME_URL`) in `Constants.kt`; gated `NeuralModel`, `InitNeuralTool`, `AndroidFontLibrary`, `AndroidRemoteResourcesStore`, `AutoEraseBackgroundCardState` (`u2netp.onnx` default only), `RecognitionEngineSelector` (`Tesseract` only), `LensProfilesLinkItem`, and `EmojiKitchen` links; removed Boosty link in `.github/FUNDING.yml`.
+- Updated [`.github/workflows/android_foss.yml`](../.github/workflows/android_foss.yml) to run unit tests, build FOSS debug/release APKs and FOSS release AAB, verify SHA-256 checksums, and apply optional CI keystore secrets on JDK 21 + Android SDK 37.

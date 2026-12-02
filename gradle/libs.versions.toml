@@ -84,7 +84,6 @@ zxingCore = "3.5.4"
 pdfbox = "2.0.27.0"
 libarchiveAndroid = "1.1.7"
 commonsCompress = "1.28.0"
-junrar = "8.1.2"
 xz = "1.12"
 
 onnx = "1.32.0"
@@ -122,7 +121,6 @@ snowball-stemmer = { module = "com.github.rholder:snowball-stemmer", version.ref
 pdfbox = { module = "com.tom-roush:pdfbox-android", version.ref = "pdfbox" }
 libarchive-android = { module = "me.zhanghai.android.libarchive:library", version.ref = "libarchiveAndroid" }
 commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commonsCompress" }
-junrar = { module = "com.github.junrar:junrar", version.ref = "junrar" }
 xz = { module = "org.tukaani:xz", version.ref = "xz" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
 flinger = { module = "com.github.iamjosephmj:flinger", version.ref = "flinger" }
@@ -157,9 +155,7 @@ toolbox-histogram = { module = "com.github.T8RIN.ImageToolboxLibs:histogram", ve
 toolbox-advancedCrop = { module = "com.github.T8RIN.ImageToolboxLibs:advanced-crop", version.ref = "imageToolboxLibs" }
 toolbox-exif = { module = "com.github.T8RIN.ImageToolboxLibs:exif", version.ref = "imageToolboxLibs" }
 toolbox-jhlabs = { module = "com.github.T8RIN.ImageToolboxLibs:jhlabs", version.ref = "imageToolboxLibs" }
-toolbox-rawCoder = { module = "com.github.T8RIN.ImageToolboxLibs:raw-coder", version.ref = "imageToolboxLibs" }
 toolbox-tiffCoder = { module = "com.github.T8RIN.ImageToolboxLibs:tiff-coder", version.ref = "imageToolboxLibs" }
-toolbox-gmic = { module = "com.github.T8RIN.ImageToolboxLibs:gmic", version.ref = "imageToolboxLibs" }
 toolbox-archiveBrotli = { module = "com.github.T8RIN.ImageToolboxLibs:archive-brotli", version.ref = "imageToolboxLibs" }
 toolbox-fractalEngine = { module = "com.github.T8RIN.ImageToolboxLibs:fractal-engine", version.ref = "imageToolboxLibs" }
 

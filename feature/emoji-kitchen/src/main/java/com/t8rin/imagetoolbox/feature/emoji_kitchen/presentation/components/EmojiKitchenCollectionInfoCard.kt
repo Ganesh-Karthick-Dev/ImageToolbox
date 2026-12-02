@@ -90,7 +90,9 @@ internal fun EmojiKitchenCollectionInfoCard(
                         scope.launch {
                             revealState.animateTo(RevealValue.Default)
                         }
-                        uriHandler.openUri(EMOJI_KITCHEN_HOME_URL)
+                        if (EMOJI_KITCHEN_HOME_URL.isNotBlank()) {
+                            uriHandler.openUri(EMOJI_KITCHEN_HOME_URL)
+                        }
                     }
             ) {
                 Icon(

@@ -1,0 +1,4 @@
+- Initial commercial white-label release of Pixelora Studio (FOSS / Offline build).
+- Added Target KB compression presets, exact pixel dimension presets, and Passport/ID & Signature presets.
+- Local image editing, Image to PDF, offline Tesseract OCR, local U2NetP background removal, and EXIF privacy stripper.
+- Hardened Play Store permissions and removed copyleft/non-commercial assets.

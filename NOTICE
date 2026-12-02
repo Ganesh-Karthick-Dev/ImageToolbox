@@ -30,8 +30,10 @@ MODIFICATIONS FOR PIXELORA STUDIO
 - Updated privacy defaults (analytics and crashlytics opt-in disabled by default),
   hardened manifest permissions (removed MANAGE_EXTERNAL_STORAGE, READ_CONTACTS,
   PROJECT_MEDIA, and FOREGROUND_SERVICE_MEDIA_PROJECTION; disabled cleartext HTTP),
-  removed GPL-2.0 DjVu decoder (djvu-coder) and non-commercial/unlicensed/trademarked
-  fonts, and removed placeholder Firebase configurations.
+  removed GPL-2.0 DjVu decoder (djvu-coder), CeCILL-2.1 G'MIC engine (gmic),
+  LGPL-2.1/CDDL-1.0 LibRaw wrapper (raw-coder), UnRAR library (junrar),
+  11 non-commercial/unlicensed/trademarked/CC BY-SA fonts, unverified sample
+  images, remote HuggingFace model endpoints, and placeholder Firebase configs.
 
 ================================================================================
 THIRD-PARTY NOTICES

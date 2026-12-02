@@ -43,11 +43,11 @@ const val APP_RELEASES = "$APP_GITHUB_LINK/releases"
 const val APP_CHANGELOG = "$APP_RELEASES.atom"
 
 
-const val RES_HOST = "https://github.com/$UPSTREAM_AUTHOR_NICK/ImageToolboxRemoteResources"
-const val LENS_PROFILES_LINK = "$RES_HOST/tree/main/lens_profile"
-const val RES_BASE_URL = "$RES_HOST/raw/refs/heads/main/*"
-const val HF_BASE_URL = "https://huggingface.co/T8RIN/imagetoolbox-models/resolve/main/*"
-const val EMOJI_KITCHEN_HOME_URL = "https://huggingface.co/datasets/T8RIN/emoji-kitchen"
+const val RES_HOST = ""
+const val LENS_PROFILES_LINK = ""
+const val RES_BASE_URL = ""
+const val HF_BASE_URL = ""
+const val EMOJI_KITCHEN_HOME_URL = ""
 
 const val EMOJI_KITCHEN_COLLECTION_SIZE = 2_248_752_546L
 
